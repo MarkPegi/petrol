@@ -1,60 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Work Hours</title>
-  <meta name="description" content="Recorded work hours.">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delovne ure</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
-               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 7v5l3 2"></path>
-          </svg>
-        </span>
-        <div>
-          <h1>Work Hours</h1>
-          <p class="subtitle">Recorded work sessions</p>
-        </div>
-      </div>
+<main>
+  <h1>Delovne ure</h1>
+  <p class="muted">Evidenca opravljenega dela.</p>
+  <p id="message" class="message" role="status">Nalaganje vnosov…</p>
+  <noscript><p class="message">Za prikaz vnosov omogočite JavaScript.</p></noscript>
+  <div id="content" hidden>
+    <section class="stats">
+      <div><strong id="total"></strong><span>Skupaj ur</span></div>
+      <div><strong id="night"></strong><span>Od tega nočne (22.00–6.00)</span></div>
+      <div><strong id="money"></strong><span>Zaslužek</span></div>
+    </section>
+    <h2>Vsi vnosi</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>Datum</th><th>Začetek</th><th>Konec</th><th>Lokacija</th><th>Opis</th><th>Ure</th><th>Nočne</th><th>Zaslužek</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
     </div>
-  </header>
-
-  <main class="container">
-
-    <section class="stats" aria-label="Summary">
-      <div class="stat">
-        <span class="stat-label">Total hours worked</span>
-        <span class="stat-value" id="totalHours">—</span>
-      </div>
-      <div class="stat">
-        <span class="stat-label">Work entries</span>
-        <span class="stat-value" id="totalEntries">—</span>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2 class="card-title">All work entries</h2>
-      </div>
-      <div id="tableArea">
-        <p class="state">Loading work entries…</p>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">Data source: hours.json</div>
-  </footer>
-
-  <script src="script.js"></script>
+  </div>
+</main>
+<script src="script.js"></script>
 </body>
 </html>

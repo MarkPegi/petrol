@@ -1,194 +1,67 @@
-(function () {
-  'use strict';
+"use strict";
+const $ = id => document.getElementById(id);
 
-  var DATA_URL = 'hours.json';
+const toMin = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+// Returns total and night (22:00-06:00) minutes, including shifts past midnight.
+function minutes(e) {
+  const start = toMin(e.startTime);
+  const end = start + (toMin(e.endTime) - start + 1440) % 1440;
+  const night = [[0, 360], [1320, 1800], [2760, 3240]]
+    .reduce((sum, [a, b]) => sum + Math.max(0, Math.min(end, b) - Math.max(start, a)), 0);
+  return { total: end - start, night };
+}
+function cents(e) {
+  const m = minutes(e);
+  return Math.round(((m.total - m.night) * (e.rate || 0) + m.night * (e.nightRate || 0)) * 100 / 60);
+}
+const toHours = min => Math.round(min / 0.6) / 100;
+const hoursText = min => `${toHours(min).toLocaleString("sl-SI")} h`;
+const moneyText = c => (c / 100).toLocaleString("sl-SI", { style: "currency", currency: "EUR" });
+const dateText = iso => new Date(iso + "T00:00:00").toLocaleDateString("sl-SI",
+  { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+const columns = e => [["Datum", dateText(e.date), "date"], ["Začetek", e.startTime], ["Konec", e.endTime],
+  ["Lokacija", e.location || "–"], ["Opis", e.description, "desc"], ["Ure", hoursText(minutes(e).total), "num"],
+  ["Nočne", hoursText(minutes(e).night), "date"], ["Zaslužek", moneyText(cents(e)), "num"]];
+function showTotals(list) {
+  $("total").textContent = hoursText(list.reduce((s, e) => s + minutes(e).total, 0));
+  $("night").textContent = hoursText(list.reduce((s, e) => s + minutes(e).night, 0));
+  $("money").textContent = moneyText(list.reduce((s, e) => s + cents(e), 0));
+}
 
-  var totalHoursEl = document.getElementById('totalHours');
-  var totalEntriesEl = document.getElementById('totalEntries');
-  var tableArea = document.getElementById('tableArea');
+function showMessage(text, isError) {
+  $("message").textContent = text;
+  $("message").classList.toggle("error", Boolean(isError));
+  $("message").hidden = false;
+}
 
-  document.addEventListener('DOMContentLoaded', init);
+async function load() {
+  try {
+    const response = await fetch("hours.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const entries = await response.json();
+    const valid = Array.isArray(entries) && entries.every(e =>
+      e && /^\d{4}-\d{2}-\d{2}$/.test(e.date) &&
+      /^\d{2}:\d{2}$/.test(e.startTime) && /^\d{2}:\d{2}$/.test(e.endTime));
+    if (!valid) throw new Error("Unexpected data format");
+    if (!entries.length) return showMessage("Vnosov še ni.");
 
-  /* ---------- Loading ---------- */
-
-  function init() {
-    fetch(DATA_URL, { cache: 'no-store' })
-      .then(function (response) {
-        if (!response.ok) {
-          throw new Error('HTTP ' + response.status);
-        }
-        return response.json();
-      })
-      .then(function (data) {
-        render(normalizeEntries(data));
-      })
-      .catch(function (error) {
-        renderError(error);
+    entries.sort((a, b) => (b.date + b.startTime).localeCompare(a.date + a.startTime));
+    for (const e of entries) {
+      const row = $("rows").insertRow();
+      columns(e).forEach(([label, value, cls]) => {
+        const cell = row.insertCell();
+        cell.dataset.label = label;
+        cell.textContent = value;
+        if (cls) cell.className = cls;
       });
-  }
-
-  function normalizeEntries(data) {
-    if (!Array.isArray(data)) {
-      throw new Error('hours.json does not contain a list of entries.');
     }
-
-    return data
-      .filter(function (item) {
-        return item && typeof item === 'object' &&
-          isValidDate(item.date) &&
-          parseTime(item.startTime) !== null &&
-          parseTime(item.endTime) !== null;
-      })
-      .map(function (item) {
-        var start = parseTime(item.startTime);
-        var end = parseTime(item.endTime);
-
-        return {
-          id: String(item.id || ''),
-          date: item.date,
-          startTime: formatTime(start),
-          endTime: formatTime(end),
-          description: typeof item.description === 'string' ? item.description : '',
-          hours: calculateHours(start, end)
-        };
-      })
-      .sort(function (a, b) {
-        if (a.date !== b.date) return a.date < b.date ? 1 : -1;
-        if (a.startTime !== b.startTime) return a.startTime < b.startTime ? 1 : -1;
-        return 0;
-      });
+    showTotals(entries);
+    $("message").hidden = true;
+    $("content").hidden = false;
+  } catch (error) {
+    console.error(error);
+    showMessage("Delovnih ur ni bilo mogoče naložiti. Preverite, da je datoteka hours.json poleg te strani in veljavna, nato osvežite stran.", true);
   }
+}
 
-  /* ---------- Rendering ---------- */
-
-  function render(entries) {
-    var total = entries.reduce(function (sum, entry) {
-      return sum + entry.hours;
-    }, 0);
-
-    totalHoursEl.innerHTML = formatNumber(total) + '<small>h</small>';
-    totalEntriesEl.textContent = String(entries.length);
-
-    if (entries.length === 0) {
-      tableArea.innerHTML = '<p class="state">No work entries have been recorded yet.</p>';
-      return;
-    }
-
-    var rows = entries.map(function (entry) {
-      var description = entry.description
-        ? escapeHtml(entry.description)
-        : '<span class="muted">&mdash;</span>';
-
-      return '' +
-        '<tr>' +
-          '<td data-label="Date">' + escapeHtml(formatDate(entry.date)) + '</td>' +
-          '<td data-label="Start">' + escapeHtml(entry.startTime) + '</td>' +
-          '<td data-label="End">' + escapeHtml(entry.endTime) + '</td>' +
-          '<td data-label="Description" class="desc">' + description + '</td>' +
-          '<td data-label="Hours" class="num">' + formatNumber(entry.hours) + ' h</td>' +
-        '</tr>';
-    }).join('');
-
-    tableArea.innerHTML =
-      '<div class="table-wrap">' +
-        '<table class="data-table">' +
-          '<thead>' +
-            '<tr>' +
-              '<th>Date</th>' +
-              '<th>Start</th>' +
-              '<th>End</th>' +
-              '<th>Description</th>' +
-              '<th class="num">Hours</th>' +
-            '</tr>' +
-          '</thead>' +
-          '<tbody>' + rows + '</tbody>' +
-        '</table>' +
-      '</div>';
-  }
-
-  function renderError(error) {
-    totalHoursEl.textContent = '—';
-    totalEntriesEl.textContent = '—';
-
-    tableArea.innerHTML =
-      '<p class="state state-error">' +
-        '<strong>Could not load work entries.</strong>' +
-        'Make sure <code>hours.json</code> exists next to <code>index.html</code> ' +
-        'and contains valid JSON. (' + escapeHtml(error.message) + ')' +
-      '</p>';
-  }
-
-  /* ---------- Helpers ---------- */
-
-  function parseTime(value) {
-    if (typeof value !== 'string') return null;
-
-    var match = value.trim().match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
-    if (!match) return null;
-
-    var hours = Number(match[1]);
-    var minutes = Number(match[2]);
-
-    if (hours > 23 || minutes > 59) return null;
-
-    return hours * 60 + minutes;
-  }
-
-  function formatTime(totalMinutes) {
-    var hours = Math.floor(totalMinutes / 60);
-    var minutes = totalMinutes % 60;
-    return String(hours).padStart(2, '0') + ':' + String(minutes).padStart(2, '0');
-  }
-
-  // Handles shifts that cross midnight.
-  function calculateHours(start, end) {
-    var diff = end - start;
-    if (diff < 0) diff += 24 * 60;
-    return Math.round((diff / 60) * 100) / 100;
-  }
-
-  function isValidDate(value) {
-    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-      return false;
-    }
-
-    var parts = value.split('-');
-    var year = Number(parts[0]);
-    var month = Number(parts[1]);
-    var day = Number(parts[2]);
-    var date = new Date(year, month - 1, day);
-
-    return date.getFullYear() === year &&
-      date.getMonth() === month - 1 &&
-      date.getDate() === day;
-  }
-
-  function formatDate(value) {
-    var parts = String(value).split('-');
-    if (parts.length !== 3) return value;
-
-    var date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    if (isNaN(date.getTime())) return value;
-
-    return date.toLocaleDateString(undefined, {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric'
-    });
-  }
-
-  function formatNumber(value) {
-    var number = Number(value);
-    if (!isFinite(number)) return '0';
-    return String(Math.round(number * 100) / 100);
-  }
-
-  function escapeHtml(value) {
-    return String(value)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-})();
+load();
