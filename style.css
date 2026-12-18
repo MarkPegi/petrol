@@ -27,3 +27,8 @@ tr{padding:10px 0;border-bottom:1px solid var(--line)}
 td,td.desc{display:flex;justify-content:space-between;gap:16px;border:0;padding:4px 16px;width:100%;white-space:normal}
 td::before{content:attr(data-label);color:var(--muted);font-weight:400;flex:none}
 }
+td.pay{white-space:pre-line}
+@media(min-width:641px){th,td{padding:12px 10px}}
+tr.done td:first-child{box-shadow:inset 4px 0 #2e7d32}
+tr.planned{background:#fff3e0}
+tr.planned td:first-child{box-shadow:inset 4px 0 #e8860c}
