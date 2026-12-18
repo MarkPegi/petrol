@@ -49,3 +49,8 @@ tr.planned td{background:#fff3e0}
 tbody tr{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
 tbody tr.planned{background:#fff3e0}
 }
+td.date{white-space:pre}
+tr.has-desc{cursor:pointer}
+td.desc{color:var(--accent);text-align:center}
+tr.detail td:last-child{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-weight:400}
+td.desc{width:auto;white-space:normal}
