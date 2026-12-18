@@ -8,22 +8,19 @@ const dateText = iso => new Date(iso + "T00:00:00").toLocaleDateString("sl-SI",
 const isDone = e => typeof e.done === "boolean" ? e.done
   : new Date(`${e.date}T${e.startTime}`).getTime() + duration(e) * 60000 <= Date.now();
 
-// One row per day and location.
+// One row per entry.
 function fill(body, list, cls) {
-  const days = new Map();
   for (const e of list) {
-    const key = JSON.stringify([e.date, e.location || "–"]);
-    days.set(key, (days.get(key) || 0) + duration(e));
-  }
-  for (const [key, min] of days) {
-    const [date, location] = JSON.parse(key);
     const row = $(body).insertRow();
     row.className = cls;
-    [["Datum", dateText(date)], ["Lokacija", location], ["Ure", hoursText(min)]].forEach(([label, value]) => {
-      const cell = row.insertCell();
-      cell.dataset.label = label;
-      cell.textContent = value;
-    });
+    [["Datum", dateText(e.date), "date"], ["Začetek", e.startTime], ["Konec", e.endTime],
+     ["Lokacija", e.location || "–"], ["Ure", hoursText(duration(e)), "num"]]
+      .forEach(([label, value, type]) => {
+        const cell = row.insertCell();
+        cell.dataset.label = label;
+        cell.textContent = value;
+        if (type) cell.className = type;
+      });
   }
   if (!list.length) $(body).insertRow().insertCell().textContent = "Ni vnosov.";
   return hoursText(list.reduce((sum, e) => sum + duration(e), 0));

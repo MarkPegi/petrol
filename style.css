@@ -32,3 +32,19 @@ td.pay{white-space:pre-line}
 tr.done td:first-child{box-shadow:inset 4px 0 #2e7d32}
 tr.planned{background:#fff3e0}
 tr.planned td:first-child{box-shadow:inset 4px 0 #e8860c}
+.card:has(table){background:none;border:0;box-shadow:none}
+td.date:first-child{font-weight:600}
+td.num{color:var(--accent)}
+td button.link{border:1px solid var(--line);border-radius:999px;padding:2px 12px;margin-right:6px;background:#fff;font-size:.875rem}
+@media(min-width:641px){
+table{border-collapse:separate;border-spacing:0 8px}
+th{background:none;color:var(--muted);border:0;padding-block:4px}
+td,tr:last-child td{background:#fff;border-block:1px solid var(--line)}
+td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px}
+td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0}
+tr.planned td{background:#fff3e0}
+}
+@media(max-width:640px){
+tbody tr{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+tbody tr.planned{background:#fff3e0}
+}
