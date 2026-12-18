@@ -14,7 +14,7 @@ th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vert
 th{background:var(--soft);font-size:.875rem;font-weight:600}
 tr:last-child td{border-bottom:0}
 td.date,td.num{white-space:nowrap}
-td.desc{overflow-wrap:anywhere;white-space:pre-wrap;width:100%}
+td.desc{width:1px;white-space:nowrap;text-align:center;vertical-align:middle;color:var(--accent);padding:12px 8px}
 td.num{font-weight:600}
 .message{padding:24px;margin:24px 0 0;background:var(--card);border:1px solid var(--line);border-radius:8px}
 .error{color:var(--red)}
