@@ -14,9 +14,13 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--soft);font-size:.875rem;font-weight:600}
 tr:last-child td{border-bottom:0}
-td.num{white-space:nowrap;font-weight:600;color:var(--accent)}
+td.date,td.num{white-space:nowrap}
+td.num{font-weight:600;color:var(--accent)}
 td.date{white-space:pre}
 td.date:first-child{font-weight:600}
+td.desc{overflow-wrap:anywhere;white-space:pre-wrap;width:100%}
+td.desc{width:auto;white-space:normal}
+td.desc{color:var(--accent);text-align:center}
 .message{padding:24px;margin:24px 0 0;background:var(--card);border:1px solid var(--line);border-radius:8px}
 .error{color:var(--red)}
 [hidden]{display:none!important}
@@ -32,8 +36,6 @@ tr.planned td:first-child{box-shadow:inset 4px 0 #e8860c}
   td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px}
   td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0}
   tr.planned td{background:#fff3e0}
-  th:nth-child(5),td.desc{width:1px;white-space:nowrap;text-align:center;padding:12px 8px}
-  td.desc{color:var(--accent)}
   tr.detail td{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;color:var(--muted);font-weight:400}
 }
 
@@ -41,10 +43,12 @@ tr.planned td:first-child{box-shadow:inset 4px 0 #e8860c}
   main{padding:28px 14px}
   thead{display:none}
   table,tbody,tr,td{display:block;width:100%}
+  td.desc{width:100%}
   tr{padding:10px 0;border-bottom:1px solid var(--line)}
   td::before{content:attr(data-label);color:var(--muted);font-weight:400;flex:none}
   tbody tr{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
   tbody tr.planned{background:#fff3e0}
   tbody tr.detail{border:0;background:none;margin:0 0 10px;padding:0}
   tr.detail td{border:1px solid var(--line);border-radius:10px;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-weight:400;text-align:left}
+  tr.detail td::before{content:none}
 }
