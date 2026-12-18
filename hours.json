@@ -12,14 +12,14 @@
   },
   {
     "id": "a34b1685-fff8-4a32-ae76-22f28e55e0fd",
-    "date": "2026-12-18",
-    "startTime": "20:00",
-    "endTime": "02:00",
+    "date": "2026-12-19",
+    "startTime": "08:00",
+    "endTime": "17:00",
     "location": "Lom Zahod",
     "description": "",
     "done": false,
-    "hours": 6,
-    "nightHours": 4
+    "hours": 9,
+    "nightHours": 0
   },
   {
     "id": "129522ee-2f8f-4960-bc93-277daa92f0f1",
@@ -110,25 +110,14 @@
     "nightHours": 0
   },
   {
-    "id": "78213611-e8b8-4347-a483-5499687adfb0",
-    "date": "2026-12-19",
-    "startTime": "20:00",
-    "endTime": "02:00",
-    "location": "Lom Zahod",
-    "description": "",
-    "done": false,
-    "hours": 6,
-    "nightHours": 4
-  },
-  {
     "id": "58fad16c-28c6-43f1-bd07-e1ce4c5b551b",
     "date": "2026-12-20",
-    "startTime": "18:00",
-    "endTime": "02:00",
+    "startTime": "13:00",
+    "endTime": "18:00",
     "location": "Lom Zahod",
     "description": "",
     "done": false,
-    "hours": 8,
-    "nightHours": 4
+    "hours": 5,
+    "nightHours": 0
   }
 ]
