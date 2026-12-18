@@ -1,1 +1,67 @@
-[]
+[
+  {
+    "id": "396999a5-17ee-498f-9be3-8d3ab272d480",
+    "date": "2026-12-15",
+    "startTime": "13:00",
+    "endTime": "20:00",
+    "location": "",
+    "description": "Lom Zahod",
+    "rate": 0,
+    "nightRate": 0,
+    "hours": 7,
+    "nightHours": 0,
+    "earnings": 0
+  },
+  {
+    "id": "2cdcbf90-b529-4b70-a3ce-8a84184a53e9",
+    "date": "2026-12-18",
+    "startTime": "20:00",
+    "endTime": "02:00",
+    "location": "Lom I - Zahod",
+    "description": "wd",
+    "rate": 9.23,
+    "nightRate": 11.06,
+    "hours": 6,
+    "nightHours": 4,
+    "earnings": 62.7
+  },
+  {
+    "id": "2b7e31f0-42f5-4770-870c-7a8c1340344c",
+    "date": "2026-12-04",
+    "startTime": "23:02",
+    "endTime": "01:02",
+    "location": "Lom I - Zahod",
+    "description": "dwa",
+    "rate": 9.23,
+    "nightRate": 11.06,
+    "hours": 2,
+    "nightHours": 2,
+    "earnings": 22.12
+  },
+  {
+    "id": "47368252-e013-4a39-998e-00d10c4a7a55",
+    "date": "2026-12-04",
+    "startTime": "23:02",
+    "endTime": "01:02",
+    "location": "Lom I - Zahod",
+    "description": "dwa",
+    "rate": 9.23,
+    "nightRate": 11.06,
+    "hours": 2,
+    "nightHours": 2,
+    "earnings": 22.12
+  },
+  {
+    "id": "c33864c5-3d44-4657-9391-39c0e5d533ac",
+    "date": "2026-12-04",
+    "startTime": "23:02",
+    "endTime": "01:02",
+    "location": "Lom I - Zahod",
+    "description": "dwa",
+    "rate": 9.23,
+    "nightRate": 11.06,
+    "hours": 2,
+    "nightHours": 2,
+    "earnings": 22.12
+  }
+]
