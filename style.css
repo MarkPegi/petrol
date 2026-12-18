@@ -32,6 +32,7 @@ td.pay{white-space:pre-line}
 tr.done td:first-child{box-shadow:inset 4px 0 #2e7d32}
 tr.planned{background:#fff3e0}
 tr.planned td:first-child{box-shadow:inset 4px 0 #e8860c}
+td.date{white-space:pre-line}
 .card:has(table){background:none;border:0;box-shadow:none}
 td.date:first-child{font-weight:600}
 td.num{color:var(--accent)}
