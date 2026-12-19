@@ -13,12 +13,12 @@
   {
     "id": "a34b1685-fff8-4a32-ae76-22f28e55e0fd",
     "date": "2026-12-19",
-    "startTime": "08:00",
-    "endTime": "17:00",
+    "startTime": "07:30",
+    "endTime": "20:30",
     "location": "Lom Zahod",
     "description": "",
-    "done": false,
-    "hours": 9,
+    "done": true,
+    "hours": 13,
     "nightHours": 0
   },
   {
