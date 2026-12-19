@@ -1,26 +1,192 @@
 <!DOCTYPE html>
-<html lang="sl">
+<html lang="sl" data-theme="premik">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delovne ure</title>
-<link rel="stylesheet" href="style.css?v=3">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delovne ure</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply saved theme before first paint (avoids flash)
+    (function () {
+      try {
+        var t = localStorage.getItem('workHoursTheme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-<main>
-  <h1>Delovne ure</h1>
-  <p id="message" class="message" role="status">Nalaganje…</p>
-  <div id="content" hidden>
-    <section class="stats">
-      <div><strong id="total"></strong><span>Opravljene ure</span></div>
-      <div><strong id="upcomingTotal"></strong><span>Prihajajoče ure</span></div>
-    </section>
-    <h2>Prihajajoči</h2>
-    <div class="card"><table><thead><tr><th>Datum</th><th>Začetek</th><th>Konec</th><th>Lokacija</th><th>Opis</th><th>Ure</th></tr></thead><tbody id="upcoming"></tbody></table></div>
-    <h2>Opravljeni</h2>
-    <div class="card"><table><thead><tr><th>Datum</th><th>Začetek</th><th>Konec</th><th>Lokacija</th><th>Opis</th><th>Ure</th></tr></thead><tbody id="rows"></tbody></table></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <h1 class="title">Delovne ure</h1>
+    <div id="statusLine" class="status-line" hidden></div>
+    <div class="header-actions">
+      <label class="toggle admin-only" hidden>
+        <input type="checkbox" id="netToggle">
+        <span>Prikaži neto</span>
+      </label>
+      <button type="button" id="btnLogin" class="btn sm guest-only">Prijava</button>
+      <button type="button" id="btnBackup" class="btn sm admin-only" hidden>Shrani kopijo</button>
+      <button type="button" id="btnRestore" class="btn sm admin-only" hidden>Obnovi</button>
+      <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+      <button type="button" id="btnLogout" class="btn sm admin-only" hidden>Odjava</button>
+      <select id="themeSelect" class="theme-select" aria-label="Tema"></select>
+    </div>
   </div>
+</header>
+
+<main class="wrap">
+
+  <div id="uncheckedBanner" class="banner" hidden>
+    <span id="bannerText"></span>
+    <button type="button" id="bannerBtn" class="btn sm">Pokaži</button>
+  </div>
+
+  <!-- Calendar / summary -->
+  <section class="card" id="calendarCard">
+    <div class="cal-top">
+      <div class="cal-nav">
+        <button type="button" class="btn icon" id="calPrev" aria-label="Prejšnje">←</button>
+        <h2 class="cal-title" id="calTitle"></h2>
+        <button type="button" class="btn icon" id="calNext" aria-label="Naslednje">→</button>
+      </div>
+      <div class="cal-tools">
+        <div class="seg" role="group" aria-label="Pogled">
+          <button type="button" id="modeWeek">Teden</button>
+          <button type="button" id="modeMonth" class="active">Mesec</button>
+        </div>
+        <select id="locFilter" aria-label="Lokacija"></select>
+        <button type="button" class="btn sm icon" id="btnRefresh" title="Osveži" aria-label="Osveži">↻</button>
+      </div>
+    </div>
+    <div id="dataMsg" class="data-msg" hidden></div>
+    <div id="summary" class="summary"></div>
+    <div class="cal-head" id="calHead"></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div id="detailPanel" class="detail-panel" hidden></div>
+  </section>
+
+  <!-- Upcoming -->
+  <section class="card" id="sectionUpcoming">
+    <div class="card-head">
+      <h2>Prihajajoči termini <span class="count" id="countUpcoming"></span></h2>
+      <button type="button" id="sortUpcoming" class="btn sm"></button>
+    </div>
+    <div class="table-wrap">
+      <table class="data" id="tblUpcoming"><thead></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <!-- Done -->
+  <section class="card" id="sectionDone">
+    <div class="card-head">
+      <h2>Opravljeni termini <span class="count" id="countDone"></span></h2>
+      <button type="button" id="sortDone" class="btn sm"></button>
+    </div>
+    <div class="table-wrap">
+      <table class="data" id="tblDone"><thead></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <!-- Admin forms -->
+  <section id="adminSection" class="admin-only" hidden>
+    <div class="card" id="entryCard">
+      <div class="card-head"><h2 id="entryFormTitle">Nov vnos</h2></div>
+      <form id="entryForm" novalidate autocomplete="off">
+        <div class="form-grid">
+          <label>Datum
+            <input id="fDate" type="text" inputmode="numeric" placeholder="npr. 1812 ali 18.12.2026">
+          </label>
+          <label>Začetek
+            <input id="fStart" type="text" inputmode="numeric" placeholder="npr. 830">
+          </label>
+          <label>Konec
+            <input id="fEnd" type="text" inputmode="numeric" placeholder="npr. 1630">
+          </label>
+          <label>Lokacija
+            <select id="fLocation"></select>
+          </label>
+        </div>
+        <label class="block">Komentar
+          <textarea id="fComment" rows="2"></textarea>
+        </label>
+        <div id="durationPreview" class="preview"></div>
+        <div id="entryError" class="form-error" role="alert" hidden></div>
+        <div class="form-actions">
+          <button type="button" id="entryCancel" class="btn">Prekliči</button>
+          <button type="submit" id="entrySave" class="btn primary">Shrani</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card" id="locCard">
+      <div class="card-head"><h2 id="locFormTitle">Nova lokacija</h2></div>
+      <form id="locForm" novalidate autocomplete="off">
+        <div class="form-grid">
+          <label>Ime
+            <input id="locName" type="text">
+          </label>
+          <label>Vrsta cene
+            <select id="locType">
+              <option value="bruto">bruto</option>
+              <option value="neto">neto</option>
+            </select>
+          </label>
+          <label>Dnevna cena (€/h)
+            <input id="locRate" type="text" inputmode="decimal" placeholder="npr. 12,50">
+          </label>
+          <label>Nočna cena (€/h)
+            <input id="locNight" type="text" inputmode="decimal" placeholder="npr. 15">
+          </label>
+        </div>
+        <div id="locHint" class="preview"></div>
+        <div id="locError" class="form-error" role="alert" hidden></div>
+        <div class="form-actions">
+          <button type="button" id="locCancel" class="btn">Prekliči</button>
+          <button type="submit" id="locSave" class="btn primary">Shrani</button>
+        </div>
+      </form>
+      <h3 class="sub-title">Lokacije</h3>
+      <div id="locList" class="loc-list"></div>
+    </div>
+  </section>
+
 </main>
-<script src="script.js?v=3"></script>
+
+<!-- Confirm dialog (single, reused) -->
+<dialog id="confirmBox">
+  <form method="dialog">
+    <h3 id="confirmTitle">Potrditev</h3>
+    <p id="confirmMsg"></p>
+    <div class="dialog-actions">
+      <button type="submit" value="no" id="confirmNo" class="btn">Ne</button>
+      <button type="submit" value="yes" id="confirmYes" class="btn primary">Da</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Login dialog -->
+<dialog id="loginBox">
+  <form id="loginForm" method="dialog">
+    <h3>Prijava</h3>
+    <label class="block">E-naslov
+      <input id="loginEmail" type="email" autocomplete="username" required>
+    </label>
+    <label class="block">Geslo
+      <input id="loginPassword" type="password" autocomplete="current-password" required>
+    </label>
+    <div id="loginError" class="form-error" role="alert" hidden></div>
+    <div class="dialog-actions">
+      <button type="button" id="loginCancel" class="btn">Prekliči</button>
+      <button type="submit" id="loginSubmit" class="btn primary">Prijava</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
 </body>
 </html>
