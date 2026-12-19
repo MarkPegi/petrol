@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl" data-theme="premik">
+<html lang="sl" data-theme="admiral-light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,8 +9,9 @@
     // Apply saved theme before first paint (avoids flash)
     (function () {
       try {
+        var ok = ['admiral-light','admiral-dark','terminal','terminal-light','brutalist','editorial','glass','playful','newspaper','rounded-modern','warm-dark','aurora'];
         var t = localStorage.getItem('workHoursTheme');
-        if (t) document.documentElement.setAttribute('data-theme', t);
+        if (t && ok.indexOf(t) > -1) document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
     })();
   </script>
@@ -96,13 +97,13 @@
       <form id="entryForm" novalidate autocomplete="off">
         <div class="form-grid">
           <label>Datum
-            <input id="fDate" type="text" inputmode="numeric" placeholder="npr. 1812 ali 18.12.2026">
+            <input id="fDate" type="text" inputmode="numeric" placeholder="22.02.2005">
           </label>
           <label>Začetek
-            <input id="fStart" type="text" inputmode="numeric" placeholder="npr. 830">
+            <input id="fStart" type="text" inputmode="numeric" placeholder="0700">
           </label>
           <label>Konec
-            <input id="fEnd" type="text" inputmode="numeric" placeholder="npr. 1630">
+            <input id="fEnd" type="text" inputmode="numeric" placeholder="1800">
           </label>
           <label>Lokacija
             <select id="fLocation"></select>
@@ -134,10 +135,10 @@
             </select>
           </label>
           <label>Dnevna cena (€/h)
-            <input id="locRate" type="text" inputmode="decimal" placeholder="npr. 12,50">
+            <input id="locRate" type="text" inputmode="decimal" placeholder="7">
           </label>
           <label>Nočna cena (€/h)
-            <input id="locNight" type="text" inputmode="decimal" placeholder="npr. 15">
+            <input id="locNight" type="text" inputmode="decimal" placeholder="18">
           </label>
         </div>
         <div id="locHint" class="preview"></div>

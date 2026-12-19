@@ -13,10 +13,13 @@ const NET_FACTOR = 1 - 0.1395;
 const PUBLIC_COLS = "id, date, start_time, end_time, location, description, hours, night_hours, done";
 const PALETTE = ["#e53935", "#fb8c00", "#fdd835", "#43a047", "#00acc1", "#1e88e5", "#8e24aa", "#d81b60", "#6d4c41", "#546e7a"];
 const WEEKDAYS = ["pon", "tor", "sre", "čet", "pet", "sob", "ned"];
+const WEEKDAYS_FULL = ["Ponedeljek", "Torek", "Sreda", "Četrtek", "Petek", "Sobota", "Nedelja"];
+const DEFAULT_THEME = "admiral-light";
 const THEMES = [
-  ["premik", "Premik"], ["forest", "Forest"], ["sakura", "Sakura"], ["ocean", "Ocean"],
-  ["sand", "Sand"], ["mono", "Mono"], ["crimson", "Crimson"], ["terminal", "Terminal"],
-  ["slate", "Slate"], ["mocha", "Mocha"], ["plum", "Plum"], ["neon", "Neon"]
+  ["admiral-light", "Admiral Light"], ["admiral-dark", "Admiral Dark"], ["terminal", "Terminal"],
+  ["terminal-light", "Terminal Light"], ["brutalist", "Brutalist"], ["editorial", "Editorial"],
+  ["glass", "Glass"], ["playful", "Playful"], ["newspaper", "Newspaper"],
+  ["rounded-modern", "Rounded Modern"], ["warm-dark", "Warm Dark"], ["aurora", "Aurora"]
 ];
 const LS_THEME = "workHoursTheme";
 const LS_PAY = "workHoursPay";
@@ -77,6 +80,7 @@ function errMsg(err) { return err && err.message ? err.message : String(err); }
 /* ---------- Dates ---------- */
 function ymd(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
 function parseYmd(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
+function shortTime(t) { return String(t).replace(/^0(?=\d)/, ""); }
 function toMin(t) { const [h, m] = t.split(":").map(Number); return h * 60 + m; }
 function mondayOf(d) {
   const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -413,7 +417,8 @@ function renderCalendar() {
     : capitalize(first.toLocaleDateString("sl-SI", { month: "long", year: "numeric" }));
   $("modeWeek").classList.toggle("active", week);
   $("modeMonth").classList.toggle("active", !week);
-  $("calHead").replaceChildren(...WEEKDAYS.map((w) => el("div", null, w)));
+  $("calHead").className = "cal-head" + (week ? " week" : "");
+  $("calHead").replaceChildren(...(week ? WEEKDAYS_FULL : WEEKDAYS).map((w) => el("div", null, w)));
 
   const grid = $("calGrid");
   grid.className = "cal-grid" + (week ? " week" : "");
@@ -444,13 +449,18 @@ function dayCell(d, items) {
   if (key === state.today) cls += " today";
   if (key === state.selectedDay) cls += " selected";
 
+  const week = state.mode === "week";
   const total = items.reduce((s, e) => s + e.hours, 0);
-  const dots = items.slice(0, 8).map((e) => dot(e.location));
-  if (items.length > 8) dots.push(el("span", { class: "more" }, "+" + (items.length - 8)));
-  const lines = state.mode === "week" && items.length
+  // Month view: one dot per entry. Week view: no standalone dots (each entry line has its own dot + time).
+  const dots = week ? [] : items.slice(0, 8).map((e) => dot(e.location));
+  if (!week && items.length > 8) dots.push(el("span", { class: "more" }, "+" + (items.length - 8)));
+  const lines = week && items.length
     ? el("div", { class: "cell-lines" },
-        items.map((e) => el("div", { class: "cell-line" }, dot(e.location), `${e.start_time}–${e.end_time}`)))
+        items.map((e) => el("div", { class: "cell-line" },
+          dot(e.location),
+          el("span", { class: "t" }, `${shortTime(e.start_time)}–${shortTime(e.end_time)}`))))
     : null;
+  const wd = week ? el("span", { class: "wd" }, WEEKDAYS_FULL[(d.getDay() + 6) % 7]) : null;
 
   return el("button", {
       type: "button", class: cls, "data-date": key,
@@ -458,7 +468,8 @@ function dayCell(d, items) {
       onclick: () => selectDay(key)
     },
     el("span", { class: "num" }, String(d.getDate())),
-    el("span", { class: "dots" }, dots),
+    wd,
+    week ? null : el("span", { class: "dots" }, dots),
     lines,
     items.length ? el("span", { class: "cell-hours" }, fmtHours(total)) : null
   );
@@ -514,7 +525,7 @@ function renderSummary() {
   const stats = [
     statEl("Skupaj", fmtHours(hours)),
     statEl("Nočne", fmtHours(night)),
-    statEl("Vnosov", String(list.length))
+    statEl("Izmen", String(list.length))
   ];
   if (state.isAdmin) {
     const grp = (sts) => list.filter((e) => sts.includes(e._st));
@@ -545,7 +556,7 @@ function columns() {
     { label: "Začetek", cls: "c-num", render: (e) => e.start_time },
     { label: "Konec", cls: "c-num", render: (e) => e.end_time },
     { label: "Lokacija", render: (e) => el("span", { class: "loc" }, dot(e.location), e.location) },
-    { label: "Komentar", cls: "c-comment", render: (e) => (e.description ? "●" : "") },
+    { label: "Komentar", cls: "desc", render: (e) => (e.description ? "●" : "") },
     { label: "Ure", cls: "c-num", render: (e) => fmtNum(e.hours) }
   ];
   if (state.isAdmin) {
@@ -1019,7 +1030,7 @@ async function restoreFromFile(file) {
 
 /* ---------- Themes & pay mode ---------- */
 function applyTheme(name) {
-  if (!THEMES.some((t) => t[0] === name)) name = "premik";
+  if (!THEMES.some((t) => t[0] === name)) name = DEFAULT_THEME;
   document.documentElement.setAttribute("data-theme", name);
   lsSet(LS_THEME, name);
   $("themeSelect").value = name;
@@ -1175,7 +1186,7 @@ async function init() {
   // Theme select
   const themeSel = $("themeSelect");
   themeSel.replaceChildren(...THEMES.map(([id, label]) => el("option", { value: id }, label)));
-  applyTheme(lsGet(LS_THEME) || "premik");
+  applyTheme(lsGet(LS_THEME) || DEFAULT_THEME);
 
   state.pay = lsGet(LS_PAY) === "net" ? "net" : "gross";
   bindEvents();
