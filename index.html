@@ -1,20 +1,10 @@
 <!DOCTYPE html>
-<html lang="sl" data-theme="le-monde-cool">
+<html lang="sl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Urnik</title>
   <link rel="stylesheet" href="style.css">
-  <script>
-    // Apply saved theme before first paint (avoids flash)
-    (function () {
-      try {
-        var ok = ['le-monde-cool','le-monde-cool-admiral'];
-        var t = localStorage.getItem('workHoursTheme');
-        if (t && ok.indexOf(t) > -1) document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
 
@@ -25,7 +15,6 @@
     <div class="header-actions">
       <button type="button" id="btnLogin" class="btn sm guest-only">Prijava</button>
       <button type="button" id="btnLogout" class="btn sm admin-only" hidden>Odjava</button>
-      <select id="themeSelect" class="theme-select" aria-label="Tema"></select>
     </div>
   </div>
 </header>
@@ -36,6 +25,18 @@
     <span id="bannerText"></span>
     <button type="button" id="bannerBtn" class="btn sm">Pokaži</button>
   </div>
+
+  <section id="settingsCard" class="admin-only" hidden>
+    <details class="card">
+      <summary class="card-head"><h2>Nastavitve</h2></summary>
+      <div class="settings-actions">
+        <button type="button" id="netToggleBtn" class="btn sm">Prikaži neto</button>
+        <button type="button" id="btnBackup" class="btn sm">Shrani kopijo</button>
+        <button type="button" id="btnRestore" class="btn sm">Obnovi</button>
+        <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+      </div>
+    </details>
+  </section>
 
   <!-- Calendar / summary -->
   <section class="card" id="calendarCard">
@@ -60,16 +61,6 @@
     <div class="cal-grid" id="calGrid"></div>
     <div id="detailPanel" class="detail-panel" hidden></div>
   </section>
-
-  <div class="card admin-only" id="settingsCard" hidden>
-    <div class="card-head"><h2>Nastavitve</h2></div>
-    <div class="settings-actions">
-      <button type="button" id="netToggleBtn" class="btn sm">Prikaži neto</button>
-      <button type="button" id="btnBackup" class="btn sm">Shrani kopijo</button>
-      <button type="button" id="btnRestore" class="btn sm">Obnovi</button>
-      <input type="file" id="restoreFile" accept="application/json,.json" hidden>
-    </div>
-  </div>
 
   <!-- Upcoming -->
   <section class="card" id="sectionUpcoming">
@@ -96,7 +87,7 @@
   <!-- Admin forms -->
   <section id="adminSection" class="admin-only" hidden>
     <div class="card" id="entryCard">
-      <div class="card-head"><h2 id="entryFormTitle">Nov vnos</h2></div>
+      <div class="card-head"><h2 id="entryFormTitle">Dodaj izmeno</h2></div>
       <form id="entryForm" novalidate autocomplete="off">
         <div class="form-grid">
           <label>Datum
@@ -125,7 +116,7 @@
     </div>
 
     <div class="card" id="locCard">
-      <div class="card-head"><h2 id="locFormTitle">Nova lokacija</h2></div>
+      <div class="card-head"><h2 id="locFormTitle">Dodaj lokacijo</h2></div>
       <form id="locForm" novalidate autocomplete="off">
         <div class="form-grid">
           <label>Ime
@@ -142,6 +133,9 @@
               <option value="bruto">bruto</option>
               <option value="neto">neto</option>
             </select>
+          </label>
+          <label>Barva
+            <input id="locColor" type="color" value="#c9a961">
           </label>
         </div>
         <div id="locHint" class="preview"></div>

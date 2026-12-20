@@ -12,14 +12,14 @@ const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const NET_FACTOR = 1 - 0.1395;
 const PUBLIC_COLS = "id, date, start_time, end_time, location, description, hours, night_hours, done";
 const PALETTE = ["#e53935", "#fb8c00", "#fdd835", "#43a047", "#00acc1", "#1e88e5", "#8e24aa", "#d81b60", "#6d4c41", "#546e7a"];
+function hashColor(name) {
+  let h = 0;
+  const s = String(name);
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return PALETTE[Math.abs(h) % PALETTE.length];
+}
 const WEEKDAYS = ["pon", "tor", "sre", "čet", "pet", "sob", "ned"];
 const WEEKDAYS_FULL = ["Ponedeljek", "Torek", "Sreda", "Četrtek", "Petek", "Sobota", "Nedelja"];
-const DEFAULT_THEME = "le-monde-cool";
-const THEMES = [
-  ["le-monde-cool",         "Le Monde – Cool"],
-  ["le-monde-cool-admiral", "Le Monde – Cool + Admiral"]
-];
-const LS_THEME = "workHoursTheme";
 const LS_PAY = "workHoursPay";
 
 /* ---------- State ---------- */
@@ -199,10 +199,9 @@ function fmtRate(gross) {
 function netTag() { return state.pay === "net" ? " (neto)" : ""; }
 
 function locColor(name) {
-  let h = 0;
-  const s = String(name);
-  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
-  return PALETTE[Math.abs(h) % PALETTE.length];
+  const loc = state.locations.find(l => l.name === name);
+  if (loc && loc.color) return loc.color;
+  return hashColor(name);
 }
 function dot(name) { return el("span", { class: "dot", style: `background:${locColor(name)}` }); }
 
@@ -255,7 +254,7 @@ function normEntry(r) {
   return e;
 }
 function normLoc(r) {
-  return { name: r.name, rate: num(r.rate), night_rate: num(r.night_rate), net: !!r.net };
+  return { name: r.name, rate: num(r.rate), night_rate: num(r.night_rate), net: !!r.net, color: r.color || null };
 }
 const byName = (a, b) => a.name.localeCompare(b.name, "sl");
 
@@ -317,8 +316,16 @@ async function loadData() {
     } else {
       const er = await fetchAll("entries", PUBLIC_COLS, ["date", "start_time", "id"]);
       state.entries = er.map(normEntry).filter(Boolean);
-      const names = [...new Set(state.entries.map((e) => e.location).filter(Boolean))];
-      state.locations = names.map((name) => ({ name, rate: null, night_rate: null, net: false })).sort(byName);
+      let locs = [];
+      try {
+        locs = await fetchAll("locations", "name, color", ["name"]);
+      } catch (e) { locs = []; }
+      if (locs.length === 0) {
+        const names = [...new Set(state.entries.map((e) => e.location).filter(Boolean))];
+        state.locations = names.map((name) => ({ name, rate: null, night_rate: null, net: false, color: null })).sort(byName);
+      } else {
+        state.locations = locs.map((r) => ({ name: r.name, rate: null, night_rate: null, net: false, color: r.color || null })).sort(byName);
+      }
     }
     setMsg("");
   } catch (err) {
@@ -816,6 +823,7 @@ function resetLocForm() {
   $("locType").value = "bruto";
   $("locRate").value = "";
   $("locNight").value = "";
+  $("locColor").value = "#c9a961";
   $("locHint").textContent = "";
   showFormError("locError", "");
 }
@@ -827,6 +835,7 @@ function editLocation(l) {
   $("locType").value = "bruto"; // stored values are always gross
   $("locRate").value = l.rate == null ? "" : String(l.rate).replace(".", ",");
   $("locNight").value = l.night_rate == null ? "" : String(l.night_rate).replace(".", ",");
+  $("locColor").value = l.color || hashColor(l.name);
   showFormError("locError", "");
   updateLocHint();
   $("locCard").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -845,6 +854,7 @@ async function submitLocation(ev) {
   const rate = toGross(r1);
   const night = toGross(r2);
   const net = type === "neto";
+  const color = $("locColor").value || null;
   showFormError("locError", "");
 
   const old = state.editingLocation ? state.locations.find((l) => l.name === state.editingLocation) : null;
@@ -860,7 +870,7 @@ async function submitLocation(ev) {
     });
     if (!ok) return;
     try {
-      await dbWrite(db.from("locations").insert({ name, rate, night_rate: night, net }).select("name"), true);
+      await dbWrite(db.from("locations").insert({ name, rate, night_rate: night, net, color }).select("name"), true);
       resetLocForm();
       toast("Lokacija dodana.");
       await loadData();
@@ -894,7 +904,7 @@ async function submitLocation(ev) {
   if (!ok) return;
 
   try {
-    await dbWrite(db.from("locations").update({ name, rate, night_rate: night, net }).eq("name", old.name).select("name"), true);
+    await dbWrite(db.from("locations").update({ name, rate, night_rate: night, net, color }).eq("name", old.name).select("name"), true);
     if (nameChanged && mine.length) {
       await dbWrite(db.from("entries").update({ location: name }).eq("location", old.name).select("id"), true);
     }
@@ -1030,14 +1040,6 @@ async function restoreFromFile(file) {
   }
 }
 
-/* ---------- Themes & pay mode ---------- */
-function applyTheme(name) {
-  if (!THEMES.some((t) => t[0] === name)) name = DEFAULT_THEME;
-  document.documentElement.setAttribute("data-theme", name);
-  lsSet(LS_THEME, name);
-  $("themeSelect").value = name;
-}
-
 /* ---------- Event wiring ---------- */
 function shiftPeriod(dir) {
   const c = state.cursor;
@@ -1070,9 +1072,9 @@ function bindEvents() {
   $("locFilter").addEventListener("change", (e) => { state.filter = e.target.value; renderAll(); });
   $("btnRefresh").addEventListener("click", async () => {
     const b = $("btnRefresh");
-    b.disabled = true; b.classList.add("spin");
+    b.disabled = true;
     await loadData();
-    b.disabled = false; b.classList.remove("spin");
+    b.disabled = false;
   });
   $("sortUpcoming").addEventListener("click", () => {
     state.sortUpcoming = state.sortUpcoming === "asc" ? "desc" : "asc";
@@ -1084,8 +1086,7 @@ function bindEvents() {
   });
   $("bannerBtn").addEventListener("click", () => $("sectionDone").scrollIntoView({ behavior: "smooth" }));
 
-  // Theme & pay
-  $("themeSelect").addEventListener("change", (e) => applyTheme(e.target.value));
+  // Pay
   $("netToggleBtn").addEventListener("click", () => {
     state.pay = state.pay === "net" ? "gross" : "net";
     lsSet(LS_PAY, state.pay);
@@ -1185,11 +1186,6 @@ document.addEventListener("mousedown", (e) => {
 
 /* ---------- Init ---------- */
 async function init() {
-  // Theme select
-  const themeSel = $("themeSelect");
-  themeSel.replaceChildren(...THEMES.map(([id, label]) => el("option", { value: id }, label)));
-  applyTheme(lsGet(LS_THEME) || DEFAULT_THEME);
-
   state.pay = lsGet(LS_PAY) === "net" ? "net" : "gross";
   bindEvents();
   applyAdminUI();
