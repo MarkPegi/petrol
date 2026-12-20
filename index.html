@@ -10,12 +10,10 @@
     (function () {
       try {
         var ok = [
-          'admiral-light','admiral-dark','terminal','terminal-light',
-          'brutalist','editorial','glass','playful','rounded-modern',
-          'warm-dark','aurora',
-          'newspaper-ft','newspaper-monde','newspaper-strict',
-          'newspaper-vintage','newspaper-warm','newspaper-cool',
-          'newspaper-elegant','newspaper-bold'
+          'le-monde-admiral','le-monde-cool','le-monde-warm',
+          'terminal-admiral','terminal-warm','cool-warm',
+          'top-bar','left-bar','underline','double-rule',
+          'shadow-only','ruled-paper'
         ];
         var t = localStorage.getItem('workHoursTheme');
         if (t && ok.indexOf(t) > -1) document.documentElement.setAttribute('data-theme', t);
@@ -141,10 +139,10 @@
               <option value="neto">neto</option>
             </select>
           </label>
-          <label>Dnevna cena (€/h)
+          <label>Dnevna postavka (€/h)
             <input id="locRate" type="text" inputmode="decimal" placeholder="7">
           </label>
-          <label>Nočna cena (€/h)
+          <label>Nočna postavka (€/h)
             <input id="locNight" type="text" inputmode="decimal" placeholder="18">
           </label>
         </div>

@@ -14,27 +14,20 @@ const PUBLIC_COLS = "id, date, start_time, end_time, location, description, hour
 const PALETTE = ["#e53935", "#fb8c00", "#fdd835", "#43a047", "#00acc1", "#1e88e5", "#8e24aa", "#d81b60", "#6d4c41", "#546e7a"];
 const WEEKDAYS = ["pon", "tor", "sre", "čet", "pet", "sob", "ned"];
 const WEEKDAYS_FULL = ["Ponedeljek", "Torek", "Sreda", "Četrtek", "Petek", "Sobota", "Nedelja"];
-const DEFAULT_THEME = "admiral-light";
+const DEFAULT_THEME = "le-monde-admiral";
 const THEMES = [
-  ["admiral-light",    "Admiral Light"],
-  ["admiral-dark",     "Admiral Dark"],
-  ["terminal",         "Terminal"],
-  ["terminal-light",   "Terminal Light"],
-  ["brutalist",        "Brutalist"],
-  ["editorial",        "Editorial"],
-  ["glass",            "Glass"],
-  ["playful",          "Playful"],
-  ["rounded-modern",   "Rounded Modern"],
-  ["warm-dark",        "Warm Dark"],
-  ["aurora",           "Aurora"],
-  ["newspaper-ft",     "Newspaper FT"],
-  ["newspaper-monde",  "Newspaper Le Monde"],
-  ["newspaper-strict", "Newspaper Strict"],
-  ["newspaper-vintage","Newspaper Vintage"],
-  ["newspaper-warm",   "Newspaper Warm"],
-  ["newspaper-cool",   "Newspaper Cool"],
-  ["newspaper-elegant","Newspaper Elegant"],
-  ["newspaper-bold",   "Newspaper Bold"]
+  ["le-monde-admiral",     "Le Monde – Admiral"],
+  ["le-monde-cool",        "Le Monde – Cool"],
+  ["le-monde-warm",        "Le Monde – Warm"],
+  ["terminal-admiral",     "Terminal – Admiral"],
+  ["terminal-warm",        "Terminal – Warm"],
+  ["cool-warm",            "Cool – Warm"],
+  ["top-bar",              "Top Bar"],
+  ["left-bar",             "Left Bar"],
+  ["underline",            "Underline"],
+  ["double-rule",          "Double Rule"],
+  ["shadow-only",          "Shadow Only"],
+  ["ruled-paper",          "Ruled Paper"]
 ];
 const LS_THEME = "workHoursTheme";
 const LS_PAY = "workHoursPay";
@@ -540,7 +533,7 @@ function renderSummary() {
   const stats = [
     statEl("Skupaj", fmtHours(hours)),
     statEl("Nočne", fmtHours(night)),
-    statEl("Izmen", String(list.length))
+    statEl("Izmene", String(list.length))
   ];
   if (state.isAdmin) {
     const grp = (sts) => list.filter((e) => sts.includes(e._st));
@@ -797,7 +790,7 @@ function renderLocationCards() {
     const used = state.entries.filter((e) => e.location === l.name).length;
     return el("div", { class: "loc-card" },
       el("div", { class: "loc-name" }, dot(l.name), l.name),
-      el("div", { class: "loc-rates" }, `Dan: ${fmtRate(l.rate)}`, el("br"), `Noč: ${fmtRate(l.night_rate)}`),
+      el("div", { class: "loc-rates" }, `Dnevna: ${fmtRate(l.rate)}`, el("br"), `Nočna: ${fmtRate(l.night_rate)}`),
       el("div", { class: "muted sm" }, `Vnosov: ${used}`),
       el("div", { class: "actions" },
         el("button", { type: "button", class: "btn sm", onclick: () => editLocation(l) }, "Uredi"),
