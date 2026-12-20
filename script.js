@@ -515,7 +515,7 @@ function renderDetail() {
       el("button", { type: "button", class: "btn sm", onclick: () => { state.selectedDay = null; renderCalendar(); renderDetail(); } }, "Zapri"))
   ];
   if (!items.length) {
-    kids.push(el("p", { class: "muted" }, "Ni vnosov."));
+    kids.push(el("p", { class: "muted" }, "Ni izmen."));
   } else {
     for (const e of items) {
       kids.push(el("div", { class: "detail-item" },
@@ -642,7 +642,7 @@ function renderTable(kind) {
 
   const rows = [];
   if (!list.length) {
-    rows.push(el("tr", { class: "empty-row" }, el("td", { colspan: cols.length }, "Ni vnosov.")));
+    rows.push(el("tr", { class: "empty-row" }, el("td", { colspan: cols.length }, "Ni izmen.")));
   }
   for (const e of list) {
     const cls = e._st === "done" ? "done" : e._st === "unchecked" ? "unchecked" : "planned";
@@ -705,7 +705,7 @@ function resetEntryForm() {
 
 function editEntry(e) {
   state.editingEntryId = e.id;
-  $("entryFormTitle").textContent = "Urejanje vnosa";
+  $("entryFormTitle").textContent = "Urejanje izmene";
   $("fDate").value = formatDateInput(e.date);
   $("fStart").value = e.start_time;
   $("fEnd").value = e.end_time;
@@ -749,8 +749,8 @@ async function submitEntry(ev) {
   };
 
   const ok = await confirmBox({
-    title: orig ? "Posodobi vnos" : "Dodaj vnos",
-    message: `${orig ? "Posodobim" : "Dodam"} vnos?\n${fmtDate(date)}, ${start}–${end}\n${location} · ${fmtHours(dur.hours)}`
+    title: orig ? "Posodobi izmeno" : "Dodaj izmeno",
+    message: `${orig ? "Posodobim" : "Dodam"} izmeno?\n${fmtDate(date)}, ${start}–${end}\n${location} · ${fmtHours(dur.hours)}`
   });
   if (!ok) return;
 
@@ -761,7 +761,7 @@ async function submitEntry(ev) {
     const keepLoc = location;
     resetEntryForm();
     $("fLocation").value = keepLoc;
-    toast("Vnos shranjen.");
+    toast("Izmena shranjena.");
     await loadData();
   } catch (err) {
     showFormError("entryError", "Napaka pri shranjevanju: " + errMsg(err));
@@ -773,7 +773,7 @@ async function submitEntry(ev) {
 async function toggleDone(e) {
   if (!state.isAdmin) return;
   const msg = e._st === "unchecked"
-    ? "Potrdim, da je bil termin opravljen v vpisanih urah?\n(Če so bile ure drugačne, najprej uredi vnos.)"
+    ? "Potrdim, da je bil termin opravljen v vpisanih urah?\n(Če so bile ure drugačne, najprej uredi izmeno.)"
     : e.done ? "Označim termin kot neopravljen?" : "Označim termin kot opravljen?";
   const ok = await confirmBox({ title: "Potrditev", message: msg });
   if (!ok) return;
@@ -788,15 +788,15 @@ async function toggleDone(e) {
 async function deleteEntry(e) {
   if (!state.isAdmin) return;
   const ok = await confirmBox({
-    title: "Izbriši vnos",
-    message: `Izbrišem vnos?\n${fmtDate(e.date)}, ${e.start_time}–${e.end_time}\n${e.location}`
+    title: "Izbriši izmeno",
+    message: `Izbrišem izmeno?\n${fmtDate(e.date)}, ${e.start_time}–${e.end_time}\n${e.location}`
   });
   if (!ok) return;
   try {
     await dbWrite(db.from("entries").delete().eq("id", e.id).select("id"), true);
     if (state.editingEntryId === e.id) resetEntryForm();
     state.openDetails.delete(e.id);
-    toast("Vnos izbrisan.");
+    toast("Izmena izbrisana.");
     await loadData();
   } catch (err) {
     toast("Napaka: " + errMsg(err), true);
@@ -815,7 +815,7 @@ function renderLocationCards() {
     return el("div", { class: "loc-card" },
       el("div", { class: "loc-name" }, dot(l.name), l.name),
       el("div", { class: "loc-rates" }, `Dnevna: ${fmtRate(l.rate)}`, el("br"), `Nočna: ${fmtRate(l.night_rate)}`),
-      el("div", { class: "muted sm" }, `Vnosov: ${used}`),
+      el("div", { class: "muted sm" }, `Izmen: ${used}`),
       el("div", { class: "actions" },
         el("button", { type: "button", class: "btn sm", onclick: () => editLocation(l) }, "Uredi"),
         el("button", { type: "button", class: "btn sm danger", onclick: () => deleteLocation(l) }, "Izbriši")));
