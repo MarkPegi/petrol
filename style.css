@@ -20,63 +20,19 @@
   color-scheme:light;
 }
 
-/* ============ MIX & MATCH (6) ============ */
+/* ============ 4 themes: Le Monde variations ============ */
 
-/* 1. Le Monde + Admiral Light colors (default) */
+/* 1. Le Monde Admiral - Times/Georgia + admiral colors (default) */
 :root[data-theme="le-monde-admiral"] { --bg:#faf8f4; --surface:#ffffff; --text:#2a3541; --muted:#6b7885; --border:#e5e0d6; --accent:#c9a961; --accent-dark:#a88849; --on-accent:#0f1e2e; --heading:#0f1e2e; --heading-font:"Times New Roman",Georgia,serif; --body-font:Georgia,serif; --h-tt:uppercase; --h-ls:0.04em; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:1px; --fs:14px; --pad-card:14px; --gap:14px; --wrap-pad:16px; --hdr-py:6px; --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px; --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px; --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border); --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent); --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent); --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent); }
 
-/* 2. Le Monde + Cool colors */
-:root[data-theme="le-monde-cool"] { --bg:#eef0f4; --surface:#f8fafc; --text:#1a2028; --muted:#5a6878; --border:#4a5568; --accent:#1a5a5a; --accent-dark:#124444; --on-accent:#ffffff; --heading:#0a1018; --heading-font:"Times New Roman",Georgia,serif; --body-font:Georgia,serif; --h-tt:uppercase; --h-ls:0.04em; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:0 2px 6px rgba(0,0,0,0.08); --shadow-pop:0 10px 40px rgba(0,0,0,0.3); --bw:1px; --fs:14px; --pad-card:14px; --gap:14px; --wrap-pad:16px; --hdr-py:6px; --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px; --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px; --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border); --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent); --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent); --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent); }
+/* 2. Le Monde Cool - Times/Georgia + purple/indigo palette (NEW colors) */
+:root[data-theme="le-monde-cool"] { --bg:#f0ecf5; --surface:#ffffff; --text:#1a1a2e; --muted:#5a5a72; --border:#c8c8d8; --accent:#5a3a9a; --accent-dark:#3e2870; --on-accent:#ffffff; --heading:#0a0a1a; --heading-font:"Times New Roman",Georgia,serif; --body-font:Georgia,serif; --h-tt:uppercase; --h-ls:0.04em; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:1px; --fs:14px; --pad-card:14px; --gap:14px; --wrap-pad:16px; --hdr-py:6px; --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px; --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px; --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border); --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent); --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent); --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent); }
 
-/* 3. Le Monde + Warm colors */
-:root[data-theme="le-monde-warm"] { --bg:#f5f1e8; --surface:#faf7f0; --text:#1a1a1a; --muted:#555555; --border:#8a7a5a; --accent:#c44a1a; --accent-dark:#9a3a12; --on-accent:#ffffff; --heading:#2a1a10; --heading-font:"Times New Roman",Georgia,serif; --body-font:Georgia,serif; --h-tt:uppercase; --h-ls:0.04em; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:1px; --fs:14px; --pad-card:14px; --gap:14px; --wrap-pad:16px; --hdr-py:6px; --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px; --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px; --btn-bg:var(--accent); --btn-fg:var(--on-accent); --btn-bd:var(--accent); --btn-hbg:var(--accent-dark); --btn-hfg:var(--on-accent); --btn-hbd:var(--accent-dark); --btn-p-bg:var(--accent); --btn-p-fg:var(--on-accent); --btn-p-bd:var(--accent); --btn-p-hbg:var(--accent-dark); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent-dark); }
+/* 3. Le Monde Cool-Admiral mix - purple bg + admiral gold accent + navy heading */
+:root[data-theme="le-monde-cool-admiral"] { --bg:#f0ecf5; --surface:#ffffff; --text:#1a1a2e; --muted:#5a5a72; --border:#c8c8d8; --accent:#c9a961; --accent-dark:#a88849; --on-accent:#0f1e2e; --heading:#0f1e2e; --heading-font:"Times New Roman",Georgia,serif; --body-font:Georgia,serif; --h-tt:uppercase; --h-ls:0.04em; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:1px; --fs:14px; --pad-card:14px; --gap:14px; --wrap-pad:16px; --hdr-py:6px; --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px; --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px; --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border); --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent); --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent); --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent); }
 
-/* 4. Terminal + Admiral colors */
-:root[data-theme="terminal-admiral"] { --bg:#faf8f4; --surface:#ffffff; --text:#2a3541; --muted:#6b7885; --border:#e5e0d6; --accent:#c9a961; --accent-dark:#a88849; --on-accent:#0f1e2e; --heading:#0f1e2e; --heading-font:Consolas,Menlo,Monaco,"Courier New",monospace; --body-font:Consolas,Menlo,Monaco,"Courier New",monospace; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:1px; --fs:14px; --pad-card:14px; --gap:14px; --wrap-pad:16px; --hdr-py:6px; --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px; --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px; --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border); --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent); --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent); --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent); }
-
-/* 5. Terminal + Warm colors */
-:root[data-theme="terminal-warm"] { --bg:#f5f1e8; --surface:#faf7f0; --text:#1a1a1a; --muted:#555555; --border:#8a7a5a; --accent:#c44a1a; --accent-dark:#9a3a12; --on-accent:#ffffff; --heading:#2a1a10; --heading-font:Consolas,Menlo,Monaco,"Courier New",monospace; --body-font:Consolas,Menlo,Monaco,"Courier New",monospace; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:1px; --fs:14px; --pad-card:14px; --gap:14px; --wrap-pad:16px; --hdr-py:6px; --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px; --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px; --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border); --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent); --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent); --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent); }
-
-/* 6. Cool colors + Warm filled buttons */
-:root[data-theme="cool-warm"] { --bg:#eef0f4; --surface:#f8fafc; --text:#1a2028; --muted:#5a6878; --border:#4a5568; --accent:#1a5a5a; --accent-dark:#124444; --on-accent:#ffffff; --heading:#0a1018; --heading-font:Georgia,serif; --body-font:Georgia,serif; --h-tt:uppercase; --h-ls:0.04em; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:0 2px 6px rgba(0,0,0,0.08); --shadow-pop:0 10px 40px rgba(0,0,0,0.3); --bw:1px; --fs:14px; --pad-card:14px; --gap:14px; --wrap-pad:16px; --hdr-py:6px; --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px; --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px; --btn-bg:var(--accent); --btn-fg:var(--on-accent); --btn-bd:var(--accent); --btn-hbg:var(--accent-dark); --btn-hfg:var(--on-accent); --btn-hbd:var(--accent-dark); --btn-p-bg:var(--accent); --btn-p-fg:var(--on-accent); --btn-p-bd:var(--accent); --btn-p-hbg:var(--accent-dark); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent-dark); }
-
-/* ============ MUTATIONS (6, new structural features) ============ */
-
-/* 7. Top-bar: cards have accent top border only */
-:root[data-theme="top-bar"] { --bg:#f7f5f1; --surface:#ffffff; --text:#1a1a1a; --muted:#666666; --border:#e0d8c8; --accent:#d04a30; --accent-dark:#a83a24; --on-accent:#ffffff; --heading:#1a1a1a; --heading-font:"Segoe UI",system-ui,sans-serif; --body-font:"Segoe UI",system-ui,sans-serif; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:1px; --fs:15px; --pad-card:20px; --gap:20px; --wrap-pad:20px; --hdr-py:8px; --td-y:12px; --td-x:10px; --ctl-py:7px; --ctl-px:10px; --cell-pad:6px 8px; --cell-min:88px; --btn-py:7px; --btn-px:14px; }
-
-/* 8. Left-bar: cards have accent left border only */
-:root[data-theme="left-bar"] { --bg:#f8f7f3; --surface:#ffffff; --text:#1a1a1a; --muted:#666666; --border:#e0d8c8; --accent:#2a6a8a; --accent-dark:#1e5470; --on-accent:#ffffff; --heading:#1a1a1a; --heading-font:Georgia,serif; --body-font:"Segoe UI",sans-serif; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:1px; --fs:15px; --pad-card:20px; --gap:20px; --wrap-pad:20px; --hdr-py:8px; --td-y:12px; --td-x:10px; --ctl-py:7px; --ctl-px:10px; --cell-pad:6px 8px; --cell-min:88px; --btn-py:7px; --btn-px:14px; }
-
-/* 9. Underline: no card borders, thick accent underline on headings */
-:root[data-theme="underline"] { --bg:#fdfbf6; --surface:#ffffff; --text:#1a1a1a; --muted:#666666; --border:#e8e2d5; --accent:#2a5a4a; --accent-dark:#1e4236; --on-accent:#ffffff; --heading:#1a1a1a; --heading-font:Georgia,serif; --body-font:Georgia,serif; --h-tt:uppercase; --h-ls:0.04em; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:1px; --fs:15px; --pad-card:20px; --gap:20px; --wrap-pad:20px; --hdr-py:8px; --td-y:12px; --td-x:10px; --ctl-py:7px; --ctl-px:10px; --cell-pad:6px 8px; --cell-min:88px; --btn-py:7px; --btn-px:14px; --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border); --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent); --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent); --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent); }
-
-/* 10. Double-rule: classic double borders */
-:root[data-theme="double-rule"] { --bg:#faf7f0; --surface:#fdfbf6; --text:#1a1a1a; --muted:#6a6a6a; --border:#1a1a1a; --accent:#8a3a2a; --accent-dark:#6a2a1e; --on-accent:#ffffff; --heading:#1a1a1a; --heading-font:Georgia,"Times New Roman",serif; --body-font:Georgia,serif; --h-tt:uppercase; --h-ls:0.04em; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:3px; --fs:14px; --pad-card:16px; --gap:16px; --wrap-pad:18px; --hdr-py:8px; --td-y:8px; --td-x:10px; --ctl-py:6px; --ctl-px:10px; --cell-pad:6px 8px; --cell-min:80px; --btn-py:6px; --btn-px:14px; --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border); --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent); --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent); --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent); }
-
-/* 11. Shadow-only: no card borders, shadow only on gray bg */
-:root[data-theme="shadow-only"] { --bg:#e8e8e8; --surface:#ffffff; --text:#1a1a1a; --muted:#666666; --border:#d8d8d8; --accent:#4a6aaa; --accent-dark:#3a5a8a; --on-accent:#ffffff; --heading:#1a1a1a; --heading-font:"Segoe UI",system-ui,sans-serif; --body-font:"Segoe UI",system-ui,sans-serif; --r-card:12px; --r-ctl:8px; --r-btn:8px; --shadow:0 4px 20px rgba(0,0,0,0.08); --shadow-pop:0 10px 40px rgba(0,0,0,0.3); --bw:1px; --fs:15px; --pad-card:20px; --gap:20px; --wrap-pad:20px; --hdr-py:8px; --td-y:12px; --td-x:10px; --ctl-py:7px; --ctl-px:10px; --cell-pad:6px 8px; --cell-min:88px; --btn-py:7px; --btn-px:14px; }
-
-/* 12. Ruled-paper: horizontal notebook lines on body */
-:root[data-theme="ruled-paper"] { --bg:#faf8f0; --surface:#ffffff; --text:#1a1a1a; --muted:#666666; --border:#c0b8a0; --accent:#2a4a7a; --accent-dark:#1e3a60; --on-accent:#ffffff; --heading:#1a1a1a; --heading-font:Georgia,serif; --body-font:Georgia,serif; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:1px; --fs:15px; --pad-card:20px; --gap:20px; --wrap-pad:20px; --hdr-py:8px; --td-y:12px; --td-x:10px; --ctl-py:7px; --ctl-px:10px; --cell-pad:6px 8px; --cell-min:88px; --btn-py:7px; --btn-px:14px; }
-
-/* ============ MUTATION OVERRIDES ============ */
-
-:root[data-theme="top-bar"] .card { border: 0; border-top: 4px solid var(--accent); }
-:root[data-theme="left-bar"] .card { border: 0; border-left: 4px solid var(--accent); }
-
-:root[data-theme="underline"] .card { border: 0; box-shadow: none; }
-:root[data-theme="underline"] .card-head { border-bottom: 3px solid var(--accent); padding-bottom: 10px; }
-:root[data-theme="underline"] .cal-title { border-bottom: 3px solid var(--accent); padding: 0 8px 4px; }
-
-:root[data-theme="double-rule"] .card { border: 3px double var(--border); }
-
-:root[data-theme="shadow-only"] .card { border: 0; }
-
-:root[data-theme="ruled-paper"] body {
-  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, rgba(42,74,122,0.18) 27px, rgba(42,74,122,0.18) 28px);
-  background-position: 0 6px;
-}
+/* 4. Terminal Cool-Admiral - same as #3 but terminal font */
+:root[data-theme="terminal-cool-admiral"] { --bg:#f0ecf5; --surface:#ffffff; --text:#1a1a2e; --muted:#5a5a72; --border:#c8c8d8; --accent:#c9a961; --accent-dark:#a88849; --on-accent:#0f1e2e; --heading:#0f1e2e; --heading-font:Consolas,Menlo,Monaco,"Courier New",monospace; --body-font:Consolas,Menlo,Monaco,"Courier New",monospace; --h-tt:uppercase; --h-ls:0.04em; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:1px; --fs:14px; --pad-card:14px; --gap:14px; --wrap-pad:16px; --hdr-py:6px; --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px; --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px; --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border); --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent); --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent); --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent); }
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -306,8 +262,8 @@ table.data tbody td:nth-child(5) { display: none; }
   table.data tbody tr.has-detail td:first-child { position: relative; }
   table.data tbody tr.has-detail td:first-child::before {
     content: ""; position: absolute;
-    left: 4px; top: 50%; transform: translateY(-50%);
-    width: 3px; height: 14px;
+    left: 4px; top: 0; bottom: 0;
+    width: 3px;
     background: var(--accent);
   }
 }
@@ -434,3 +390,6 @@ dialog p { margin: 10px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
     background: var(--accent); pointer-events: none;
   }
 }
+.settings-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn.on:hover { background: var(--accent-dark); border-color: var(--accent-dark); }

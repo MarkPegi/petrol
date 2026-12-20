@@ -16,18 +16,10 @@ const WEEKDAYS = ["pon", "tor", "sre", "čet", "pet", "sob", "ned"];
 const WEEKDAYS_FULL = ["Ponedeljek", "Torek", "Sreda", "Četrtek", "Petek", "Sobota", "Nedelja"];
 const DEFAULT_THEME = "le-monde-admiral";
 const THEMES = [
-  ["le-monde-admiral",     "Le Monde – Admiral"],
-  ["le-monde-cool",        "Le Monde – Cool"],
-  ["le-monde-warm",        "Le Monde – Warm"],
-  ["terminal-admiral",     "Terminal – Admiral"],
-  ["terminal-warm",        "Terminal – Warm"],
-  ["cool-warm",            "Cool – Warm"],
-  ["top-bar",              "Top Bar"],
-  ["left-bar",             "Left Bar"],
-  ["underline",            "Underline"],
-  ["double-rule",          "Double Rule"],
-  ["shadow-only",          "Shadow Only"],
-  ["ruled-paper",          "Ruled Paper"]
+  ["le-monde-admiral",       "Le Monde – Admiral"],
+  ["le-monde-cool",          "Le Monde – Cool"],
+  ["le-monde-cool-admiral",  "Le Monde – Cool + Admiral"],
+  ["terminal-cool-admiral",  "Terminal – Cool + Admiral"]
 ];
 const LS_THEME = "workHoursTheme";
 const LS_PAY = "workHoursPay";
@@ -105,7 +97,7 @@ function daysFromToday(s) {
   return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000);
 }
 function fmtDate(s) {
-  return parseYmd(s).toLocaleDateString("sl-SI", { weekday: "short", day: "numeric", month: "numeric", year: "numeric" });
+  return parseYmd(s).toLocaleDateString("sl-SI", { weekday: "long", day: "numeric", month: "numeric", year: "numeric" });
 }
 function fmtDateLong(s) {
   return parseYmd(s).toLocaleDateString("sl-SI", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
@@ -345,7 +337,11 @@ function applyAdminUI() {
   document.body.classList.toggle("is-admin", state.isAdmin);
   document.querySelectorAll(".admin-only").forEach((n) => { n.hidden = !state.isAdmin; });
   document.querySelectorAll(".guest-only").forEach((n) => { n.hidden = state.isAdmin; });
-  $("netToggle").checked = state.pay === "net";
+  const netBtn = $("netToggleBtn");
+  if (netBtn) {
+    netBtn.textContent = state.pay === "net" ? "Prikaži bruto" : "Prikaži neto";
+    netBtn.classList.toggle("on", state.pay === "net");
+  }
 }
 
 /* ---------- Rendering: top level ---------- */
@@ -1092,8 +1088,8 @@ function bindEvents() {
 
   // Theme & pay
   $("themeSelect").addEventListener("change", (e) => applyTheme(e.target.value));
-  $("netToggle").addEventListener("change", (e) => {
-    state.pay = e.target.checked ? "net" : "gross";
+  $("netToggleBtn").addEventListener("click", () => {
+    state.pay = state.pay === "net" ? "gross" : "net";
     lsSet(LS_PAY, state.pay);
     renderAll();
   });

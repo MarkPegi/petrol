@@ -10,10 +10,8 @@
     (function () {
       try {
         var ok = [
-          'le-monde-admiral','le-monde-cool','le-monde-warm',
-          'terminal-admiral','terminal-warm','cool-warm',
-          'top-bar','left-bar','underline','double-rule',
-          'shadow-only','ruled-paper'
+          'le-monde-admiral','le-monde-cool','le-monde-cool-admiral',
+          'terminal-cool-admiral'
         ];
         var t = localStorage.getItem('workHoursTheme');
         if (t && ok.indexOf(t) > -1) document.documentElement.setAttribute('data-theme', t);
@@ -28,14 +26,7 @@
     <h1 class="title">Delovne ure</h1>
     <div id="statusLine" class="status-line" hidden></div>
     <div class="header-actions">
-      <label class="toggle admin-only" hidden>
-        <input type="checkbox" id="netToggle">
-        <span>Prikaži neto</span>
-      </label>
       <button type="button" id="btnLogin" class="btn sm guest-only">Prijava</button>
-      <button type="button" id="btnBackup" class="btn sm admin-only" hidden>Shrani kopijo</button>
-      <button type="button" id="btnRestore" class="btn sm admin-only" hidden>Obnovi</button>
-      <input type="file" id="restoreFile" accept="application/json,.json" hidden>
       <button type="button" id="btnLogout" class="btn sm admin-only" hidden>Odjava</button>
       <select id="themeSelect" class="theme-select" aria-label="Tema"></select>
     </div>
@@ -133,17 +124,17 @@
           <label>Ime
             <input id="locName" type="text">
           </label>
+          <label>Dnevna cena (€/h)
+            <input id="locRate" type="text" inputmode="decimal" placeholder="7">
+          </label>
+          <label>Nočna (€/h)
+            <input id="locNight" type="text" inputmode="decimal" placeholder="7">
+          </label>
           <label>Vrsta cene
             <select id="locType">
               <option value="bruto">bruto</option>
               <option value="neto">neto</option>
             </select>
-          </label>
-          <label>Dnevna postavka (€/h)
-            <input id="locRate" type="text" inputmode="decimal" placeholder="7">
-          </label>
-          <label>Nočna postavka (€/h)
-            <input id="locNight" type="text" inputmode="decimal" placeholder="18">
           </label>
         </div>
         <div id="locHint" class="preview"></div>
@@ -155,6 +146,15 @@
       </form>
       <h3 class="sub-title">Lokacije</h3>
       <div id="locList" class="loc-list"></div>
+    </div>
+    <div class="card" id="settingsCard">
+      <div class="card-head"><h2>Nastavitve</h2></div>
+      <div class="settings-actions">
+        <button type="button" id="netToggleBtn" class="btn sm">Prikaži neto</button>
+        <button type="button" id="btnBackup" class="btn sm">Shrani kopijo</button>
+        <button type="button" id="btnRestore" class="btn sm">Obnovi</button>
+        <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+      </div>
     </div>
   </section>
 
