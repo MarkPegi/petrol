@@ -65,7 +65,7 @@
   </section>
 
   <!-- Upcoming -->
-  <details class="card" id="sectionUpcoming">
+  <details class="card" id="sectionUpcoming" open>
     <summary class="card-head">
       <h2>Prihajajoči termini <span class="count" id="countUpcoming"></span></h2>
       <button type="button" id="sortUpcoming" class="btn sm"></button>
@@ -76,7 +76,7 @@
   </details>
 
   <!-- Done -->
-  <details class="card" id="sectionDone">
+  <details class="card" id="sectionDone" open>
     <summary class="card-head">
       <h2>Opravljeni termini <span class="count" id="countDone"></span></h2>
       <button type="button" id="sortDone" class="btn sm"></button>
@@ -88,7 +88,7 @@
 
   <!-- Admin forms -->
   <section id="adminSection" class="admin-only" hidden>
-    <details class="card" id="entryCard">
+    <details class="card" id="entryCard" open>
       <summary class="card-head"><h2 id="entryFormTitle">Dodaj izmeno</h2></summary>
       <form id="entryForm" novalidate autocomplete="off">
         <div class="form-grid">
@@ -117,7 +117,7 @@
       </form>
     </details>
 
-    <details class="card" id="locCard">
+    <details class="card" id="locCard" open>
       <summary class="card-head"><h2 id="locFormTitle">Dodaj lokacijo</h2></summary>
       <form id="locForm" novalidate autocomplete="off">
         <div class="form-grid">

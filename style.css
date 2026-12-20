@@ -434,6 +434,9 @@ dialog p { margin: 10px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
 }
 #btnRefresh:hover { border-color: var(--accent); }
 @media (max-width: 640px) { #btnRefresh { width: 44px; height: 44px; min-height: 44px; } }
+details.card { padding: 0; }
 details.card > summary { list-style: none; cursor: pointer; }
 details.card > summary::-webkit-details-marker { display: none; }
-details.card:not([open]) > summary.card-head { margin-bottom: 0; }
+details.card > summary.card-head { padding: var(--pad-card); margin-bottom: 0; }
+details.card > summary.card-head ~ * { margin-left: var(--pad-card); margin-right: var(--pad-card); }
+details.card > summary.card-head ~ *:last-child { margin-bottom: var(--pad-card); }
