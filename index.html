@@ -9,7 +9,14 @@
     // Apply saved theme before first paint (avoids flash)
     (function () {
       try {
-        var ok = ['admiral-light','admiral-dark','terminal','terminal-light','brutalist','editorial','glass','playful','newspaper','rounded-modern','warm-dark','aurora'];
+        var ok = [
+          'admiral-light','admiral-dark','terminal','terminal-light',
+          'brutalist','editorial','glass','playful','rounded-modern',
+          'warm-dark','aurora',
+          'newspaper-ft','newspaper-monde','newspaper-strict',
+          'newspaper-vintage','newspaper-warm','newspaper-cool',
+          'newspaper-elegant','newspaper-bold'
+        ];
         var t = localStorage.getItem('workHoursTheme');
         if (t && ok.indexOf(t) > -1) document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
