@@ -100,10 +100,11 @@ function fmtDate(s) {
 function fmtDateLong(s) {
   return parseYmd(s).toLocaleDateString("sl-SI", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 }
-// "danes" / "jutri" / "čez N dni" (empty for past dates)
+// "včeraj" / "danes" / "jutri" / "čez N dni" (empty for older past dates)
 function relDay(s) {
   const n = daysFromToday(s);
-  if (n < 0) return "";
+  if (n < -1) return "";
+  if (n === -1) return "včeraj";
   if (n === 0) return "danes";
   if (n === 1) return "jutri";
   const word = n % 100 === 1 ? "dan" : n % 100 === 2 ? "dneva" : "dni";
@@ -142,6 +143,15 @@ function parseTimeInput(raw) {
   else return null;
   if (hh > 23 || mm > 59) return null;
   return `${pad(hh)}:${pad(mm)}`;
+}
+// "" -> null | valid hex -> "#rrggbb" | invalid -> undefined
+function parseHexColor(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return null;
+  const h = s.startsWith("#") ? s.slice(1) : s;
+  if (/^[0-9a-fA-F]{6}$/.test(h)) return "#" + h.toLowerCase();
+  if (/^[0-9a-fA-F]{3}$/.test(h)) return "#" + h.split("").map((c) => c + c).join("").toLowerCase();
+  return undefined;
 }
 // "12,5" | "12.5" | "" -> number | null (empty) | undefined (invalid)
 function parseRate(raw) {
@@ -509,10 +519,10 @@ function renderDetail() {
     for (const e of items) {
       kids.push(el("div", { class: "detail-item" },
         el("div", { class: "detail-time" }, `${e.start_time}–${e.end_time}`),
-        el("div", { class: "detail-loc" }, dot(e.location), e.location, " ",
-          e._st === "unchecked" ? el("span", { class: "badge" }, "nepotrjeno") : null),
-        el("div", { class: "detail-hours" }, fmtHours(e.hours)),
-        e.description ? el("div", { class: "detail-comment" }, e.description) : null));
+        el("div", { class: "detail-loc" }, dot(e.location), e.location,
+          e._st === "unchecked" ? el("span", { class: "unchecked-tag" }, "[nepotrjeno]") : null),
+        e.description ? el("div", { class: "detail-comment" }, e.description) : null,
+        el("div", { class: "detail-hours" }, fmtHours(e.hours))));
     }
   }
   box.replaceChildren(...kids);
@@ -555,12 +565,18 @@ function columns() {
   const cols = [
     {
       label: "Datum",
-      render: (e) => [
-        el("span", null, fmtDate(e.date)),
-        e._st === "unchecked" ? el("span", { class: "sub" }, el("span", { class: "badge" }, "nepotrjeno"))
-          : e._st === "current" ? el("span", { class: "sub" }, el("span", { class: "badge live" }, "poteka"))
-          : relDay(e.date) ? el("span", { class: "sub" }, relDay(e.date)) : null
-      ]
+      render: (e) => {
+        const rel = relDay(e.date);
+        let sub = null;
+        if (e._st === "unchecked") {
+          sub = el("span", { class: "sub" }, rel ? rel + " " : null, el("span", { class: "unchecked-tag" }, "[nepotrjeno]"));
+        } else if (e._st === "current") {
+          sub = el("span", { class: "sub" }, el("span", { class: "badge live" }, "poteka"));
+        } else if (rel) {
+          sub = el("span", { class: "sub" }, rel);
+        }
+        return [el("span", null, fmtDate(e.date)), sub];
+      }
     },
     { label: "Začetek", cls: "c-num", render: (e) => e.start_time },
     { label: "Konec", cls: "c-num", render: (e) => e.end_time },
@@ -613,7 +629,10 @@ function renderTable(kind) {
       return dir === "asc" ? c : -c;
     });
   $(up ? "countUpcoming" : "countDone").textContent = String(list.length);
-  $(up ? "sortUpcoming" : "sortDone").textContent = "Datum " + (dir === "asc" ? "↑" : "↓");
+  $(up ? "sortUpcoming" : "sortDone").replaceChildren(
+    "Datum",
+    el("span", { class: "sort-arrow", "aria-hidden": "true" }, dir === "asc" ? "↑" : "↓")
+  );
 
   const cols = columns();
   table.tHead.replaceChildren(el("tr", null, cols.map((c) => el("th", { class: c.cls }, c.label))));
@@ -816,6 +835,11 @@ function updateLocHint() {
   }
 }
 
+function updateLocColorPreview() {
+  const c = parseHexColor($("locColor").value);
+  $("locColorPreview").style.backgroundColor = c || "transparent";
+}
+
 function resetLocForm() {
   state.editingLocation = null;
   $("locFormTitle").textContent = "Nova lokacija";
@@ -823,7 +847,8 @@ function resetLocForm() {
   $("locType").value = "bruto";
   $("locRate").value = "";
   $("locNight").value = "";
-  $("locColor").value = "#c9a961";
+  $("locColor").value = "";
+  updateLocColorPreview();
   $("locHint").textContent = "";
   showFormError("locError", "");
 }
@@ -835,7 +860,8 @@ function editLocation(l) {
   $("locType").value = "bruto"; // stored values are always gross
   $("locRate").value = l.rate == null ? "" : String(l.rate).replace(".", ",");
   $("locNight").value = l.night_rate == null ? "" : String(l.night_rate).replace(".", ",");
-  $("locColor").value = l.color || hashColor(l.name);
+  $("locColor").value = l.color || "";
+  updateLocColorPreview();
   showFormError("locError", "");
   updateLocHint();
   $("locCard").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -848,13 +874,14 @@ async function submitLocation(ev) {
   const type = $("locType").value;
   const r1 = parseRate($("locRate").value);
   const r2 = parseRate($("locNight").value);
+  const color = parseHexColor($("locColor").value);
   if (!name) return showFormError("locError", "Vpiši ime lokacije.");
   if (r1 === undefined || r2 === undefined) return showFormError("locError", "Neveljavna cena (npr. 12,50).");
+  if (color === undefined) return showFormError("locError", "Neveljavna hex barva (npr. #0e837b).");
   const toGross = (v) => (v == null ? null : round4(type === "neto" ? v / NET_FACTOR : v));
   const rate = toGross(r1);
   const night = toGross(r2);
   const net = type === "neto";
-  const color = $("locColor").value || null;
   showFormError("locError", "");
 
   const old = state.editingLocation ? state.locations.find((l) => l.name === state.editingLocation) : null;
@@ -997,6 +1024,7 @@ function cleanEntryRow(r) {
 function cleanLocRow(r) {
   if (!r || typeof r.name !== "string" || !r.name.trim()) return null;
   const o = { name: r.name, rate: num(r.rate), night_rate: num(r.night_rate), net: !!r.net };
+  if (r.color) o.color = parseHexColor(r.color) || null;
   if (r.created_at) o.created_at = r.created_at;
   return o;
 }
@@ -1162,6 +1190,12 @@ function bindEvents() {
   // Location form
   $("locForm").addEventListener("submit", submitLocation);
   $("locCancel").addEventListener("click", resetLocForm);
+  $("locColor").addEventListener("input", updateLocColorPreview);
+  $("locColor").addEventListener("blur", (e) => {
+    const c = parseHexColor(e.target.value);
+    if (c) e.target.value = c;
+    updateLocColorPreview();
+  });
   for (const id of ["locType", "locRate", "locNight"]) $(id).addEventListener("input", updateLocHint);
 
   // Header shadow on scroll

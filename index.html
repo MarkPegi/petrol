@@ -10,11 +10,13 @@
 
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
-    <h1 class="title">Urnik</h1>
-    <div id="statusLine" class="status-line" hidden></div>
+    <div class="header-brand">
+      <h1 class="title">Urnik</h1>
+      <div id="statusLine" class="status-line" hidden></div>
+    </div>
     <div class="header-actions">
       <button type="button" id="btnLogin" class="btn sm guest-only">Prijava</button>
-      <button type="button" id="btnLogout" class="btn sm admin-only" hidden>Odjava</button>
+      <button type="button" id="btnLogout" class="btn admin-only" hidden>Odjava</button>
     </div>
   </div>
 </header>
@@ -23,7 +25,7 @@
 
   <div id="uncheckedBanner" class="banner" hidden>
     <span id="bannerText"></span>
-    <button type="button" id="bannerBtn" class="btn sm">Pokaži</button>
+    <button type="button" id="bannerBtn" class="btn">Pokaži</button>
   </div>
 
   <section id="settingsCard" class="admin-only" hidden>
@@ -134,8 +136,11 @@
               <option value="neto">neto</option>
             </select>
           </label>
-          <label>Barva
-            <input id="locColor" type="color" value="#c9a961">
+          <label>Barva (hex)
+            <span class="color-input-wrap">
+              <input id="locColor" type="text" placeholder="#0e837b" maxlength="7" spellcheck="false">
+              <span id="locColorPreview" class="color-preview" aria-hidden="true"></span>
+            </span>
           </label>
         </div>
         <div id="locHint" class="preview"></div>
