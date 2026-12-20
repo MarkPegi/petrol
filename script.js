@@ -16,10 +16,12 @@ const WEEKDAYS = ["pon", "tor", "sre", "čet", "pet", "sob", "ned"];
 const WEEKDAYS_FULL = ["Ponedeljek", "Torek", "Sreda", "Četrtek", "Petek", "Sobota", "Nedelja"];
 const DEFAULT_THEME = "admiral-light";
 const THEMES = [
-  ["admiral-light", "Admiral Light"], ["admiral-dark", "Admiral Dark"], ["terminal", "Terminal"],
-  ["terminal-light", "Terminal Light"], ["brutalist", "Brutalist"], ["editorial", "Editorial"],
-  ["glass", "Glass"], ["playful", "Playful"], ["newspaper", "Newspaper"],
-  ["rounded-modern", "Rounded Modern"], ["warm-dark", "Warm Dark"], ["aurora", "Aurora"]
+  "admiral-light", "admiral-dark", "terminal", "terminal-light",
+  "brutalist", "editorial", "glass", "playful",
+  "rounded-modern", "warm-dark", "aurora",
+  "newspaper-ft", "newspaper-monde", "newspaper-strict",
+  "newspaper-vintage", "newspaper-warm", "newspaper-cool",
+  "newspaper-elegant", "newspaper-bold"
 ];
 const LS_THEME = "workHoursTheme";
 const LS_PAY = "workHoursPay";
