@@ -21,9 +21,9 @@
   --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px;
   --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px;
   --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border);
-  --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent);
+  --btn-hbg:color-mix(in srgb, var(--accent) 80%, transparent); --btn-hfg:var(--on-accent); --btn-hbd:var(--accent);
   --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--border);
-  --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent);
+  --btn-p-hbg:color-mix(in srgb, var(--accent) 80%, transparent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent);
   --btn-shadow:none; --btn-tt:none; --btn-ls:normal; --btn-fw:400; --btn-p-fw:600; --btn-deco:none; --btn-bw:var(--bw);
   --done-bg:rgba(76,175,80,0.14);
   --planned-bg:rgba(234,179,8,0.18);
@@ -121,10 +121,11 @@ h3 { font-size: 1.02rem; }
 .btn.primary { color: var(--btn-p-fg); background: var(--btn-p-bg); border-color: var(--btn-p-bd); font-weight: var(--btn-p-fw); }
 .btn.primary:hover { color: var(--btn-p-hfg); background: var(--btn-p-hbg); border-color: var(--btn-p-hbd); }
 .btn.confirm { color: #4d9a08; border-color: var(--border); font-weight: 400; }
-.btn.confirm:hover { background: #6bc41a; color: #fff; border-color: #6bc41a; }
+.btn.confirm:hover { background: color-mix(in srgb, #6bc41a 80%, transparent); color: #fff; border-color: #6bc41a; }
 .btn.danger { color: var(--danger); }
-.btn.danger:hover { color: var(--danger); border-color: var(--danger); }
+.btn.danger:hover { background: color-mix(in srgb, var(--danger) 80%, transparent); color: #fff; border-color: var(--danger); }
 .btn.sm { padding: calc(var(--btn-py) - 3px) calc(var(--btn-px) - 4px); font-size: 0.82rem; }
+.actions .btn.sm { padding: 4px 11px; font-size: 0.88rem; }
 .btn.icon { padding: calc(var(--btn-py) - 1px) calc(var(--btn-px) - 3px); }
 
 input, select, textarea {
