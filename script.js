@@ -14,12 +14,10 @@ const PUBLIC_COLS = "id, date, start_time, end_time, location, description, hour
 const PALETTE = ["#e53935", "#fb8c00", "#fdd835", "#43a047", "#00acc1", "#1e88e5", "#8e24aa", "#d81b60", "#6d4c41", "#546e7a"];
 const WEEKDAYS = ["pon", "tor", "sre", "čet", "pet", "sob", "ned"];
 const WEEKDAYS_FULL = ["Ponedeljek", "Torek", "Sreda", "Četrtek", "Petek", "Sobota", "Nedelja"];
-const DEFAULT_THEME = "le-monde-admiral";
+const DEFAULT_THEME = "le-monde-cool";
 const THEMES = [
-  ["le-monde-admiral",       "Le Monde – Admiral"],
-  ["le-monde-cool",          "Le Monde – Cool"],
-  ["le-monde-cool-admiral",  "Le Monde – Cool + Admiral"],
-  ["terminal-cool-admiral",  "Terminal – Cool + Admiral"]
+  ["le-monde-cool",         "Le Monde – Cool"],
+  ["le-monde-cool-admiral", "Le Monde – Cool + Admiral"]
 ];
 const LS_THEME = "workHoursTheme";
 const LS_PAY = "workHoursPay";

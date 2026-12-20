@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl" data-theme="admiral-light">
+<html lang="sl" data-theme="le-monde-cool">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,10 +9,7 @@
     // Apply saved theme before first paint (avoids flash)
     (function () {
       try {
-        var ok = [
-          'le-monde-admiral','le-monde-cool','le-monde-cool-admiral',
-          'terminal-cool-admiral'
-        ];
+        var ok = ['le-monde-cool','le-monde-cool-admiral'];
         var t = localStorage.getItem('workHoursTheme');
         if (t && ok.indexOf(t) > -1) document.documentElement.setAttribute('data-theme', t);
       } catch (e) {}
@@ -54,7 +51,7 @@
           <button type="button" id="modeMonth" class="active">Mesec</button>
         </div>
         <select id="locFilter" aria-label="Lokacija"></select>
-        <button type="button" class="btn sm icon" id="btnRefresh" title="Osveži" aria-label="Osveži">↻</button>
+        <button type="button" class="btn icon" id="btnRefresh" title="Osveži" aria-label="Osveži">⟳</button>
       </div>
     </div>
     <div id="dataMsg" class="data-msg" hidden></div>
@@ -63,6 +60,16 @@
     <div class="cal-grid" id="calGrid"></div>
     <div id="detailPanel" class="detail-panel" hidden></div>
   </section>
+
+  <div class="card admin-only" id="settingsCard" hidden>
+    <div class="card-head"><h2>Nastavitve</h2></div>
+    <div class="settings-actions">
+      <button type="button" id="netToggleBtn" class="btn sm">Prikaži neto</button>
+      <button type="button" id="btnBackup" class="btn sm">Shrani kopijo</button>
+      <button type="button" id="btnRestore" class="btn sm">Obnovi</button>
+      <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+    </div>
+  </div>
 
   <!-- Upcoming -->
   <section class="card" id="sectionUpcoming">
@@ -146,15 +153,6 @@
       </form>
       <h3 class="sub-title">Lokacije</h3>
       <div id="locList" class="loc-list"></div>
-    </div>
-    <div class="card" id="settingsCard">
-      <div class="card-head"><h2>Nastavitve</h2></div>
-      <div class="settings-actions">
-        <button type="button" id="netToggleBtn" class="btn sm">Prikaži neto</button>
-        <button type="button" id="btnBackup" class="btn sm">Shrani kopijo</button>
-        <button type="button" id="btnRestore" class="btn sm">Obnovi</button>
-        <input type="file" id="restoreFile" accept="application/json,.json" hidden>
-      </div>
     </div>
   </section>
 

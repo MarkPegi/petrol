@@ -20,19 +20,47 @@
   color-scheme:light;
 }
 
-/* ============ 4 themes: Le Monde variations ============ */
+/* ============ Themes ============ */
 
-/* 1. Le Monde Admiral - Times/Georgia + admiral colors (default) */
-:root[data-theme="le-monde-admiral"] { --bg:#faf8f4; --surface:#ffffff; --text:#2a3541; --muted:#6b7885; --border:#e5e0d6; --accent:#c9a961; --accent-dark:#a88849; --on-accent:#0f1e2e; --heading:#0f1e2e; --heading-font:"Times New Roman",Georgia,serif; --body-font:Georgia,serif; --h-tt:uppercase; --h-ls:0.04em; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:1px; --fs:14px; --pad-card:14px; --gap:14px; --wrap-pad:16px; --hdr-py:6px; --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px; --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px; --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border); --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent); --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent); --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent); }
+:root[data-theme="le-monde-cool"] {
+  --bg:#eef0f4; --surface:#f8fafc; --text:#1a2028; --muted:#5a6878;
+  --border:#4a5568; --accent:#1a5a5a; --accent-dark:#124444;
+  --on-accent:#ffffff; --heading:#0a1018;
+  --heading-font:"Times New Roman",Georgia,serif;
+  --body-font:Georgia,serif;
+  --h-tt:uppercase; --h-ls:0.04em;
+  --r-card:0px; --r-ctl:0px; --r-btn:0px;
+  --shadow:0 2px 6px rgba(0,0,0,0.08);
+  --shadow-pop:0 10px 40px rgba(0,0,0,0.3);
+  --bw:1px;
+  --fs:14px; --pad-card:14px; --gap:14px; --wrap-pad:16px; --hdr-py:6px;
+  --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px;
+  --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px;
+  --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border);
+  --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent);
+  --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent);
+  --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent);
+}
 
-/* 2. Le Monde Cool - Times/Georgia + purple/indigo palette (NEW colors) */
-:root[data-theme="le-monde-cool"] { --bg:#f0ecf5; --surface:#ffffff; --text:#1a1a2e; --muted:#5a5a72; --border:#c8c8d8; --accent:#5a3a9a; --accent-dark:#3e2870; --on-accent:#ffffff; --heading:#0a0a1a; --heading-font:"Times New Roman",Georgia,serif; --body-font:Georgia,serif; --h-tt:uppercase; --h-ls:0.04em; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:1px; --fs:14px; --pad-card:14px; --gap:14px; --wrap-pad:16px; --hdr-py:6px; --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px; --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px; --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border); --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent); --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent); --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent); }
-
-/* 3. Le Monde Cool-Admiral mix - purple bg + admiral gold accent + navy heading */
-:root[data-theme="le-monde-cool-admiral"] { --bg:#f0ecf5; --surface:#ffffff; --text:#1a1a2e; --muted:#5a5a72; --border:#c8c8d8; --accent:#c9a961; --accent-dark:#a88849; --on-accent:#0f1e2e; --heading:#0f1e2e; --heading-font:"Times New Roman",Georgia,serif; --body-font:Georgia,serif; --h-tt:uppercase; --h-ls:0.04em; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:1px; --fs:14px; --pad-card:14px; --gap:14px; --wrap-pad:16px; --hdr-py:6px; --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px; --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px; --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border); --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent); --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent); --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent); }
-
-/* 4. Terminal Cool-Admiral - same as #3 but terminal font */
-:root[data-theme="terminal-cool-admiral"] { --bg:#f0ecf5; --surface:#ffffff; --text:#1a1a2e; --muted:#5a5a72; --border:#c8c8d8; --accent:#c9a961; --accent-dark:#a88849; --on-accent:#0f1e2e; --heading:#0f1e2e; --heading-font:Consolas,Menlo,Monaco,"Courier New",monospace; --body-font:Consolas,Menlo,Monaco,"Courier New",monospace; --h-tt:uppercase; --h-ls:0.04em; --r-card:0px; --r-ctl:0px; --r-btn:0px; --shadow:none; --shadow-pop:none; --bw:1px; --fs:14px; --pad-card:14px; --gap:14px; --wrap-pad:16px; --hdr-py:6px; --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px; --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px; --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border); --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent); --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent); --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent); }
+:root[data-theme="le-monde-cool-admiral"] {
+  --bg:#faf8f4; --surface:#ffffff; --text:#2a3541; --muted:#6b7885;
+  --border:#e5e0d6; --accent:#c9a961; --accent-dark:#a88849;
+  --on-accent:#0f1e2e; --heading:#0f1e2e;
+  --heading-font:"Times New Roman",Georgia,serif;
+  --body-font:Georgia,serif;
+  --h-tt:uppercase; --h-ls:0.04em;
+  --r-card:0px; --r-ctl:0px; --r-btn:0px;
+  --shadow:0 2px 6px rgba(0,0,0,0.08);
+  --shadow-pop:0 10px 40px rgba(0,0,0,0.3);
+  --bw:1px;
+  --fs:14px; --pad-card:14px; --gap:14px; --wrap-pad:16px; --hdr-py:6px;
+  --td-y:5px; --td-x:8px; --ctl-py:4px; --ctl-px:8px;
+  --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px;
+  --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border);
+  --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent);
+  --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent);
+  --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent);
+}
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -259,12 +287,13 @@ table.data thead th:nth-child(5),
 table.data tbody td:nth-child(5) { display: none; }
 
 @media (min-width: 641px) {
-  table.data tbody tr.has-detail td:first-child { position: relative; }
-  table.data tbody tr.has-detail td:first-child::before {
-    content: ""; position: absolute;
-    left: 4px; top: 0; bottom: 0;
-    width: 3px;
-    background: var(--accent);
+  table.data tbody tr.has-detail td:last-child {
+    border-right: 3px solid var(--accent);
+  }
+}
+@media (max-width: 640px) {
+  table.data tbody tr.has-detail {
+    border-right: 3px solid var(--accent);
   }
 }
 
@@ -381,15 +410,9 @@ dialog p { margin: 10px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
   table.data td .actions { justify-content: flex-end; }
   .table-wrap { overflow-x: visible; }
 }
-@media (max-width: 640px) {
-  table.data tbody tr.has-detail td:first-child { position: relative; }
-  table.data tbody tr.has-detail td:first-child::after {
-    content: ""; position: absolute;
-    left: 1px; top: 50%; transform: translateY(-50%);
-    width: 3px; height: 14px;
-    background: var(--accent); pointer-events: none;
-  }
-}
 .settings-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .btn.on:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+#btnRefresh { padding: 5px 14px; font-size: 0.85rem; min-height: 0; }
+#btnRefresh:hover { border-color: var(--accent); }
+@media (max-width: 640px) { #btnRefresh { min-height: 42px; } }
