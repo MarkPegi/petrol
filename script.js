@@ -554,7 +554,10 @@ function renderSummary() {
     stats.push(statEl("Opravljeno" + netTag(), fmtSum(sumEarn(grp(["done"])))));
     if (unchecked.length) {
       stats.push(statEl(`Nepotrjeno${netTag()} (${unchecked.length})`, fmtSum(sumEarn(unchecked)), "warn",
-        () => $("sectionDone").scrollIntoView({ behavior: "smooth" })));
+        () => {
+          $("sectionDone").open = true;
+          $("sectionDone").scrollIntoView({ behavior: "smooth" });
+        }));
     }
     stats.push(statEl("Pričakovano" + netTag(), fmtSum(sumEarn(grp(["upcoming", "current"])))));
     stats.push(statEl("Skupaj zaslužek" + netTag(), fmtSum(sumEarn(list)), "total"));
@@ -711,6 +714,7 @@ function editEntry(e) {
   $("fLocation").value = e.location;
   showFormError("entryError", "");
   updatePreview();
+  $("entryCard").open = true;
   $("entryCard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -864,6 +868,7 @@ function editLocation(l) {
   updateLocColorPreview();
   showFormError("locError", "");
   updateLocHint();
+  $("locCard").open = true;
   $("locCard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -877,7 +882,7 @@ async function submitLocation(ev) {
   const color = parseHexColor($("locColor").value);
   if (!name) return showFormError("locError", "Vpiši ime lokacije.");
   if (r1 === undefined || r2 === undefined) return showFormError("locError", "Neveljavna cena (npr. 12,50).");
-  if (color === undefined) return showFormError("locError", "Neveljavna hex barva (npr. #e8a848).");
+  if (color === undefined) return showFormError("locError", "Neveljavna hex barva (npr. #1b3b6f).");
   const toGross = (v) => (v == null ? null : round4(type === "neto" ? v / NET_FACTOR : v));
   const rate = toGross(r1);
   const night = toGross(r2);
@@ -1104,15 +1109,22 @@ function bindEvents() {
     await loadData();
     b.disabled = false;
   });
-  $("sortUpcoming").addEventListener("click", () => {
+  $("sortUpcoming").addEventListener("click", (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
     state.sortUpcoming = state.sortUpcoming === "asc" ? "desc" : "asc";
     renderTable("upcoming");
   });
-  $("sortDone").addEventListener("click", () => {
+  $("sortDone").addEventListener("click", (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
     state.sortDone = state.sortDone === "asc" ? "desc" : "asc";
     renderTable("done");
   });
-  $("bannerBtn").addEventListener("click", () => $("sectionDone").scrollIntoView({ behavior: "smooth" }));
+  $("bannerBtn").addEventListener("click", () => {
+    $("sectionDone").open = true;
+    $("sectionDone").scrollIntoView({ behavior: "smooth" });
+  });
 
   // Pay
   $("netToggleBtn").addEventListener("click", () => {

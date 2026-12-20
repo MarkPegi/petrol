@@ -8,8 +8,8 @@
    <html> restyles the whole app. :root holds the admiral-light defaults. */
 :root {
   --bg:#eef0f4; --surface:#f8fafc; --text:#1c3144; --muted:#586f85;
-  --border:#3a5169; --accent:#e8a848; --accent-dark:#cf8f2e;
-  --on-accent:#102a4d; --heading:#102a4d;
+  --border:#3a5169; --accent:#1b3b6f; --accent-dark:#102a4d;
+  --on-accent:#ffffff; --heading:#102a4d;
   --heading-font:"Times New Roman",Georgia,serif;
   --body-font:Georgia,serif;
   --h-tt:uppercase; --h-ls:0.04em;
@@ -22,7 +22,7 @@
   --cell-pad:4px 6px; --cell-min:68px; --btn-py:5px; --btn-px:12px;
   --btn-bg:transparent; --btn-fg:var(--text); --btn-bd:var(--border);
   --btn-hbg:transparent; --btn-hfg:var(--accent); --btn-hbd:var(--accent);
-  --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--accent);
+  --btn-p-bg:transparent; --btn-p-fg:var(--accent); --btn-p-bd:var(--border);
   --btn-p-hbg:var(--accent); --btn-p-hfg:var(--on-accent); --btn-p-hbd:var(--accent);
   --btn-shadow:none; --btn-tt:none; --btn-ls:normal; --btn-fw:400; --btn-p-fw:600; --btn-deco:none; --btn-bw:var(--bw);
   --done-bg:rgba(76,175,80,0.14);
@@ -120,7 +120,7 @@ h3 { font-size: 1.02rem; }
 .btn:disabled { opacity: 0.5; cursor: default; }
 .btn.primary { color: var(--btn-p-fg); background: var(--btn-p-bg); border-color: var(--btn-p-bd); font-weight: var(--btn-p-fw); }
 .btn.primary:hover { color: var(--btn-p-hfg); background: var(--btn-p-hbg); border-color: var(--btn-p-hbd); }
-.btn.confirm { color: #4d9a08; border-color: #6bc41a; font-weight: 400; }
+.btn.confirm { color: #4d9a08; border-color: var(--border); font-weight: 400; }
 .btn.confirm:hover { background: #6bc41a; color: #fff; border-color: #6bc41a; }
 .btn.danger { color: var(--danger); }
 .btn.danger:hover { color: var(--danger); border-color: var(--danger); }
@@ -434,6 +434,6 @@ dialog p { margin: 10px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
 }
 #btnRefresh:hover { border-color: var(--accent); }
 @media (max-width: 640px) { #btnRefresh { width: 44px; height: 44px; min-height: 44px; } }
-details.card > summary { list-style: none; cursor: pointer; justify-content: flex-start; }
+details.card > summary { list-style: none; cursor: pointer; }
 details.card > summary::-webkit-details-marker { display: none; }
 details.card:not([open]) > summary.card-head { margin-bottom: 0; }

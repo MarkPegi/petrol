@@ -32,9 +32,9 @@
     <details class="card">
       <summary class="card-head"><h2>Nastavitve</h2></summary>
       <div class="settings-actions">
-        <button type="button" id="netToggleBtn" class="btn sm">Prikaži neto</button>
-        <button type="button" id="btnBackup" class="btn sm">Shrani kopijo</button>
-        <button type="button" id="btnRestore" class="btn sm">Obnovi</button>
+        <button type="button" id="netToggleBtn" class="btn">Prikaži neto</button>
+        <button type="button" id="btnBackup" class="btn">Shrani podatke</button>
+        <button type="button" id="btnRestore" class="btn">Obnovi podatke</button>
         <input type="file" id="restoreFile" accept="application/json,.json" hidden>
       </div>
     </details>
@@ -65,31 +65,31 @@
   </section>
 
   <!-- Upcoming -->
-  <section class="card" id="sectionUpcoming">
-    <div class="card-head">
+  <details class="card" id="sectionUpcoming">
+    <summary class="card-head">
       <h2>Prihajajoči termini <span class="count" id="countUpcoming"></span></h2>
       <button type="button" id="sortUpcoming" class="btn sm"></button>
-    </div>
+    </summary>
     <div class="table-wrap">
       <table class="data" id="tblUpcoming"><thead></thead><tbody></tbody></table>
     </div>
-  </section>
+  </details>
 
   <!-- Done -->
-  <section class="card" id="sectionDone">
-    <div class="card-head">
+  <details class="card" id="sectionDone">
+    <summary class="card-head">
       <h2>Opravljeni termini <span class="count" id="countDone"></span></h2>
       <button type="button" id="sortDone" class="btn sm"></button>
-    </div>
+    </summary>
     <div class="table-wrap">
       <table class="data" id="tblDone"><thead></thead><tbody></tbody></table>
     </div>
-  </section>
+  </details>
 
   <!-- Admin forms -->
   <section id="adminSection" class="admin-only" hidden>
-    <div class="card" id="entryCard">
-      <div class="card-head"><h2 id="entryFormTitle">Dodaj izmeno</h2></div>
+    <details class="card" id="entryCard">
+      <summary class="card-head"><h2 id="entryFormTitle">Dodaj izmeno</h2></summary>
       <form id="entryForm" novalidate autocomplete="off">
         <div class="form-grid">
           <label>Datum
@@ -115,22 +115,22 @@
           <button type="submit" id="entrySave" class="btn primary">Shrani</button>
         </div>
       </form>
-    </div>
+    </details>
 
-    <div class="card" id="locCard">
-      <div class="card-head"><h2 id="locFormTitle">Dodaj lokacijo</h2></div>
+    <details class="card" id="locCard">
+      <summary class="card-head"><h2 id="locFormTitle">Dodaj lokacijo</h2></summary>
       <form id="locForm" novalidate autocomplete="off">
         <div class="form-grid">
           <label>Ime
             <input id="locName" type="text">
           </label>
-          <label>Dnevna cena (€/h)
+          <label>Dnevna postavka (€/h)
             <input id="locRate" type="text" inputmode="decimal" placeholder="7">
           </label>
-          <label>Nočna (€/h)
+          <label>Nočna postavka (€/h)
             <input id="locNight" type="text" inputmode="decimal" placeholder="7">
           </label>
-          <label>Vrsta cene
+          <label>Vrsta postavke
             <select id="locType">
               <option value="bruto">bruto</option>
               <option value="neto">neto</option>
@@ -138,7 +138,7 @@
           </label>
           <label>Barva (hex)
             <span class="color-input-wrap">
-              <input id="locColor" type="text" placeholder="#e8a848" maxlength="7" spellcheck="false">
+              <input id="locColor" type="text" placeholder="#1b3b6f" maxlength="7" spellcheck="false">
               <span id="locColorPreview" class="color-preview" aria-hidden="true"></span>
             </span>
           </label>
@@ -152,7 +152,7 @@
       </form>
       <h3 class="sub-title">Lokacije</h3>
       <div id="locList" class="loc-list"></div>
-    </div>
+    </details>
   </section>
 
 </main>
