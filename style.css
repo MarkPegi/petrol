@@ -8,8 +8,8 @@
    <html> restyles the whole app. :root holds the admiral-light defaults. */
 :root {
   --bg:#eef0f4; --surface:#f8fafc; --text:#1c3144; --muted:#586f85;
-  --border:#3a5169; --accent:#0e837b; --accent-dark:#0a5f59;
-  --on-accent:#ffffff; --heading:#102a4d;
+  --border:#3a5169; --accent:#e8a848; --accent-dark:#cf8f2e;
+  --on-accent:#102a4d; --heading:#102a4d;
   --heading-font:"Times New Roman",Georgia,serif;
   --body-font:Georgia,serif;
   --h-tt:uppercase; --h-ls:0.04em;
@@ -72,12 +72,8 @@ h3 { font-size: 1.02rem; }
   color: var(--muted); font-size: 0.9rem;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
+.site-header.is-working .title { color: var(--done-line); }
 .status-line.working { color: var(--text); font-weight: 600; }
-.status-line.working::before {
-  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px;
-  border-radius: 50%; background: var(--done-line); vertical-align: middle;
-  box-shadow: 0 0 0 3px var(--done-bg);
-}
 .header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
 .toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); cursor: pointer; }
 .toggle input { accent-color: var(--accent); }
@@ -124,6 +120,8 @@ h3 { font-size: 1.02rem; }
 .btn:disabled { opacity: 0.5; cursor: default; }
 .btn.primary { color: var(--btn-p-fg); background: var(--btn-p-bg); border-color: var(--btn-p-bd); font-weight: var(--btn-p-fw); }
 .btn.primary:hover { color: var(--btn-p-hfg); background: var(--btn-p-hbg); border-color: var(--btn-p-hbd); }
+.btn.confirm { color: #4d9a08; border-color: #6bc41a; font-weight: 400; }
+.btn.confirm:hover { background: #6bc41a; color: #fff; border-color: #6bc41a; }
 .btn.danger { color: var(--danger); }
 .btn.danger:hover { color: var(--danger); border-color: var(--danger); }
 .btn.sm { padding: calc(var(--btn-py) - 3px) calc(var(--btn-px) - 4px); font-size: 0.82rem; }
@@ -220,7 +218,7 @@ label.toggle { flex-direction: row; }
 .detail-item:first-of-type { border-top: 0; }
 .detail-time { grid-column: 1; font-weight: 600; font-variant-numeric: tabular-nums; }
 .detail-loc { grid-column: 2; display: flex; align-items: center; font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
-.detail-loc .unchecked-tag { margin-left: 6px; }
+.detail-loc .unchecked-tag, .detail-loc .live-tag { margin-left: 6px; }
 .detail-comment { grid-column: 3; color: var(--muted); font-size: 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .detail-hours { grid-column: 4; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
@@ -263,6 +261,7 @@ table.data tr.empty-row td { color: var(--muted); text-align: center; }
 .c-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sub { display: block; font-size: 0.78rem; color: var(--muted); }
 .unchecked-tag { color: var(--unchecked-line); font-weight: 600; }
+.live-tag { color: var(--done-line); font-weight: 600; }
 .badge {
   display: inline-block; padding: 0 8px; border-radius: var(--r-btn);
   font-size: 0.72rem; font-weight: 600; line-height: 1.6;
@@ -283,9 +282,11 @@ table.data tbody td:nth-child(5) { display: none; }
 
 /* ---------- Forms ---------- */
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.form-grid input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.form-grid select { height: 34px; padding-top: 0; padding-bottom: 0; }
 .color-input-wrap { display: flex; align-items: center; gap: 8px; }
 .color-input-wrap input { flex: 1 1 auto; min-width: 0; }
-.color-preview { width: 30px; height: 30px; flex: none; border: var(--bw) solid var(--border); border-radius: var(--r-ctl); background: transparent; }
+.color-preview { width: 34px; height: 34px; flex: none; border: var(--bw) solid var(--border); border-radius: var(--r-ctl); background: transparent; }
 .preview { min-height: 1.4em; margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
 .form-error { margin-top: 10px; color: var(--danger); font-size: 0.9rem; }
 .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
@@ -348,6 +349,8 @@ dialog p { margin: 10px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
 
   /* touch targets + no iOS zoom on focus */
   input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea { min-height: 44px; font-size: 16px; }
+  .form-grid input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .form-grid select { height: 44px; }
   .color-preview { width: 44px; height: 44px; }
   textarea { min-height: 80px; }
   .theme-select { min-height: 36px; font-size: 0.85rem; }

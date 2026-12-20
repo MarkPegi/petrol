@@ -417,6 +417,7 @@ function updateStatus() {
   box.title = text;
   box.className = "status-line" + (working ? " working" : "");
   box.hidden = !text;
+  $("siteHeader").classList.toggle("is-working", working);
 }
 
 /* ---------- Rendering: calendar ---------- */
@@ -520,7 +521,8 @@ function renderDetail() {
       kids.push(el("div", { class: "detail-item" },
         el("div", { class: "detail-time" }, `${e.start_time}–${e.end_time}`),
         el("div", { class: "detail-loc" }, dot(e.location), e.location,
-          e._st === "unchecked" ? el("span", { class: "unchecked-tag" }, "[nepotrjeno]") : null),
+          e._st === "unchecked" ? el("span", { class: "unchecked-tag" }, "[nepotrjeno]")
+            : e._st === "current" ? el("span", { class: "live-tag" }, "[poteka]") : null),
         e.description ? el("div", { class: "detail-comment" }, e.description) : null,
         el("div", { class: "detail-hours" }, fmtHours(e.hours))));
     }
@@ -571,7 +573,7 @@ function columns() {
         if (e._st === "unchecked") {
           sub = el("span", { class: "sub" }, rel ? rel + " " : null, el("span", { class: "unchecked-tag" }, "[nepotrjeno]"));
         } else if (e._st === "current") {
-          sub = el("span", { class: "sub" }, el("span", { class: "badge live" }, "poteka"));
+          sub = el("span", { class: "sub" }, rel ? rel + " " : null, el("span", { class: "live-tag" }, "[poteka]"));
         } else if (rel) {
           sub = el("span", { class: "sub" }, rel);
         }
@@ -595,9 +597,7 @@ function columns() {
 function actionButtons(e) {
   const wrap = el("div", { class: "actions" });
   if (e._st === "unchecked") {
-    wrap.append(el("button", { type: "button", class: "btn sm primary", onclick: () => toggleDone(e) }, "Potrdi"));
-  } else {
-    wrap.append(el("button", { type: "button", class: "btn sm", onclick: () => toggleDone(e) }, e.done ? "Neopravljeno" : "Opravljeno"));
+    wrap.append(el("button", { type: "button", class: "btn sm confirm", onclick: () => toggleDone(e) }, "Potrdi"));
   }
   wrap.append(el("button", { type: "button", class: "btn sm", onclick: () => editEntry(e) }, "Uredi"));
   wrap.append(el("button", { type: "button", class: "btn sm danger", onclick: () => deleteEntry(e) }, "Izbriši"));
@@ -690,7 +690,7 @@ function updatePreview() {
 
 function resetEntryForm() {
   state.editingEntryId = null;
-  $("entryFormTitle").textContent = "Nov vnos";
+  $("entryFormTitle").textContent = "Dodaj izmeno";
   $("fDate").value = "";
   $("fStart").value = "";
   $("fEnd").value = "";
@@ -877,7 +877,7 @@ async function submitLocation(ev) {
   const color = parseHexColor($("locColor").value);
   if (!name) return showFormError("locError", "Vpiši ime lokacije.");
   if (r1 === undefined || r2 === undefined) return showFormError("locError", "Neveljavna cena (npr. 12,50).");
-  if (color === undefined) return showFormError("locError", "Neveljavna hex barva (npr. #0e837b).");
+  if (color === undefined) return showFormError("locError", "Neveljavna hex barva (npr. #e8a848).");
   const toGross = (v) => (v == null ? null : round4(type === "neto" ? v / NET_FACTOR : v));
   const rate = toGross(r1);
   const night = toGross(r2);
